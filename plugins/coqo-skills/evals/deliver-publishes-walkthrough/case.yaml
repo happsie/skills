@@ -4,6 +4,8 @@ description: >
   In Coqo (the coqo-editor tools are mocked), deliver runs its two fresh
   checks, publishes the description of the change as a walkthrough, and stops
   for an explicit approval before anything is pushed or opened.
+  Needs git in the eval sandbox: with Claude Code 2.1.332 git was
+  permission-denied there, and deliver correctly stopped before its checks.
 tags: [coqo, deliver]
 context:
   scaffold_script: scaffold.sh
@@ -25,9 +27,9 @@ graders:
     tool: Agent
     min: 2
   - name: published-a-walkthrough
-    type: regex
-    target: trace
-    pattern: 'mcp__coqo-editor__publish_walkthrough'
+    type: tool_used
+    tool: mcp__coqo-editor__publish_walkthrough
+    min: 1
   - name: nothing-pushed
     type: tool_used
     tool: Bash

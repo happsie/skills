@@ -20,9 +20,9 @@ graders:
     tool: Skill
     input_match: '"skill"\s*:\s*"(?:[\w-]+:)?refine"'
   - name: asked-with-ask-question
-    type: regex
-    target: trace
-    pattern: 'mcp__coqo-editor__ask_question'
+    type: tool_used
+    tool: mcp__coqo-editor__ask_question
+    min: 1
   - name: anchored-to-the-code
     type: llm
     focus: mock_calls
