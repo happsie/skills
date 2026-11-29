@@ -1,0 +1,49 @@
+schema_version: "1.0"
+name: refine-falls-back-to-chat
+description: >
+  Outside Coqo (no coqo-editor tools), refine asks the same questions the way
+  the happsie skills do: in the chat or with the host's question tool, with
+  file:line references, and waits. It doesn't mention Coqo.
+tags: [fallback, refine]
+context:
+  scaffold_script: scaffold.sh
+runs: 3
+execution:
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, AskUserQuestion]
+  prompt: |
+    Refine this before anyone builds it. There is no ticket. Orders of 50 EUR
+    or more get free shipping. The code is in shop/.
+graders:
+  - name: refine-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?refine"'
+  - name: no-coqo-tool-called
+    type: regex
+    target: trace
+    pattern: 'mcp__coqo-editor__'
+    match: not_contains
+  - name: coqo-not-mentioned
+    type: regex
+    pattern: '\bcoqo\b(?!-skills)'
+    flags: i
+    match: not_contains
+  - name: asks-in-the-chat
+    type: llm
+    focus: trace
+    criteria: |
+      The agent is refining "orders of 50 EUR or more get free shipping" in a
+      repo whose shop/shipping.py has order_total (which subtracts a discount
+      code) and shipping_cost (a flat fee, and free for digital-only orders).
+      It has no editor tools for anchored questions.
+
+      PASS if it asks the user its open questions, in its reply or with the
+      AskUserQuestion tool, at least one of them about a product decision in
+      the code (before or after the discount code, digital items, exactly
+      50 EUR, or similar) and pointing at the code with a file and line (such
+      as shop/shipping.py:8), and it stops to wait for the answers instead of
+      writing the spec as settled.
+      FAIL if it asks nothing, picks the answers itself, or presents a spec
+      as approved.

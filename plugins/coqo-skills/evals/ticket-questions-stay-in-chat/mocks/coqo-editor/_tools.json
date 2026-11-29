@@ -1,0 +1,320 @@
+{
+  "tools": [
+    {
+      "name": "editor_context",
+      "description": "What the user is looking at in Coqo right now: the active file with its cursors and selections, the lines on screen, the other open tabs, plus the workspace's folder roots and this session's id. Call it first whenever the user refers to \"this\", \"here\", \"the selection\" or \"the open file\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "editor_reveal",
+      "description": "Show the user code in Coqo: open the file in an editor tab, scroll to `line` and select to `end_line` (1-based). Use it to show the user the code you are talking about, or code you just changed. Does not edit anything.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File, relative to the root or absolute inside the workspace."
+          },
+          "root": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Root id from editor_context."
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The 1-based line. Or give start_line and end_line."
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Last 1-based line of the range (inclusive)."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "ask_question",
+      "description": "Use it instead of asking in chat, and instead of deciding yourself, when a choice about code is the user's: a product or business value, a trade-off, anything they are unsure about. The question is pinned to lines of code: it appears in the Coqo editor at those lines, and the user answers there with the code in view. Give `options` for a decision. It blocks until the user answers, unless `wait: false`: then it returns an id at once; collect the answer later with await_answer. When a skill or the user says how to ask (AskUserQuestion, or a question in the chat), ask that way instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File, relative to the root or absolute inside the workspace."
+          },
+          "root": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Root id from editor_context."
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The 1-based line. Or give start_line and end_line."
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "First 1-based line of the range."
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Last 1-based line of the range (inclusive)."
+          },
+          "question": {
+            "type": "string",
+            "description": "The question, in markdown. The user sees it next to the code."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "decision",
+              "clarification",
+              "confirmation",
+              "info"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "description": "A decision's choices, as short button labels."
+          },
+          "wait": {
+            "type": "boolean",
+            "description": "Wait for the answer (default true)."
+          },
+          "timeout_s": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "path",
+          "question"
+        ]
+      }
+    },
+    {
+      "name": "await_answer",
+      "description": "Wait for the user's answer to a question asked with ask_question (by its id), and return it. If the wait runs out, the question stays open.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "timeout_s": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "annotate",
+      "description": "Pin a note to lines of code for the user to see in the Coqo editor, without waiting for a reply: an observation, a caveat, a risk or a follow-up at those lines (`severity: warning` for one they should not miss). It does not edit the file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File, relative to the root or absolute inside the workspace."
+          },
+          "root": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Root id from editor_context."
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The 1-based line. Or give start_line and end_line."
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "First 1-based line of the range."
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Last 1-based line of the range (inclusive)."
+          },
+          "note": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "note"
+        ]
+      }
+    },
+    {
+      "name": "set_status",
+      "description": "Call it at the start of every step of a multi-step task, and with state \"done\" when you finish: tell the user what you are doing, in a few words. Set `state` to \"blocked\" when you cannot go on without the user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "working",
+              "blocked",
+              "done"
+            ]
+          },
+          "progress": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      }
+    },
+    {
+      "name": "set_acceptance_criteria",
+      "description": "Record what \"done\" means for your task as acceptance criteria, and whether each one holds. Call it at the start of a task (`replace: true` sets the whole list), then again as you verify each one: its `id` with `status` \"met\" or \"failed\" and `evidence`. Use \"unknown\" for one you cannot check here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "replace": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "criteria"
+        ]
+      }
+    },
+    {
+      "name": "publish_walkthrough",
+      "description": "Publish a code walkthrough of the change you just made, so the user can replay it in Coqo step by step. Call it when you have finished a change and before you tell the user it is done; not for a one-line fix. Order the steps the way a reader should follow the code, anchor each step to the lines it explains, and say what the code does, why, and its risks. Coqo checks that every changed hunk is covered.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "object"
+          },
+          "steps": {
+            "type": "array"
+          },
+          "trivial_hunks": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "title",
+          "summary",
+          "scope",
+          "steps"
+        ]
+      }
+    },
+    {
+      "name": "reply_to_review",
+      "description": "Call it once per thread when the user sends you a code review from Coqo: after you fix what a thread asks (or decide not to), reply in that thread with what you did. Set `resolve: true` when its request is done.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "integer"
+          },
+          "body": {
+            "type": "string"
+          },
+          "resolve": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "thread_id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "propose_skeleton",
+      "description": "Use it before you write a change of several files or with choices in it: propose its skeleton for the user to review in Coqo, instead of a plan in chat. In plan mode, call this instead of writing a plan or calling ExitPlanMode. The review is the approval: it blocks until the user approves, sends it back or abandons it. It writes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "elements": {
+            "type": "array"
+          },
+          "decisions": {
+            "type": "array"
+          },
+          "criteria_refs": {
+            "type": "array"
+          },
+          "wait": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title",
+          "elements"
+        ]
+      }
+    },
+    {
+      "name": "await_skeleton",
+      "description": "Wait for the user's review of a skeleton proposed with propose_skeleton (by its id), and return the outcome. If the wait runs out, the skeleton stays under review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    }
+  ]
+}
