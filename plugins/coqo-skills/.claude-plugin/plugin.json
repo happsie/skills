@@ -1,0 +1,8 @@
+{
+  "name": "coqo-skills",
+  "version": "0.1.0",
+  "description": "Skills for working inside Coqo, using the coqo-editor MCP tools.",
+  "author": { "name": "happsie" },
+  "homepage": "https://github.com/happsie/coqo-skills",
+  "license": "Apache-2.0"
+}

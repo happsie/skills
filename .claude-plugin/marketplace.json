@@ -1,0 +1,14 @@
+{
+  "name": "coqo-skills",
+  "owner": { "name": "happsie" },
+  "metadata": {
+    "description": "Claude Code skills that use Coqo's editor tools (coqo-editor MCP): anchored questions, notes, reveal, walkthroughs, skeletons."
+  },
+  "plugins": [
+    {
+      "name": "coqo-skills",
+      "source": "./plugins/coqo-skills",
+      "description": "Skills for working inside Coqo: they use the coqo-editor MCP tools that Coqo gives its Claude sessions."
+    }
+  ]
+}
