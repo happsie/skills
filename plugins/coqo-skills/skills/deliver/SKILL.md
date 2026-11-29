@@ -16,7 +16,7 @@ Then the developer gets a description of the change to approve the code from, an
 
 No assumptions. The verdicts go to the developer as they came back. What to do about a criterion that isn't met or a finding from the review is their decision, and nothing is pushed or posted before they approve it.
 
-This skill works in Coqo and outside it; the `implement` skill owns the rules for both ("Working in Coqo"). In Coqo, set the status as you go: "Delivering: checks running", "Delivering: your decisions on the findings" (`blocked`), "Code waiting for your approval" (`blocked`), and `done` with the pull request at the end.
+This skill works in Coqo and outside it; the `implement` skill owns the rules for both ("Working in Coqo"). You are in Coqo when the `coqo-editor` tools (`mcp__coqo-editor__<tool>`) are available. They may be deferred, listed by name only: search your tools for `coqo-editor` and load them before you decide they aren't there. Read `implement`'s section when this skill runs on its own; without the tools, do what the step says for outside Coqo and don't mention Coqo. In Coqo, set the status as you go: "Delivering: checks running", "Delivering: your decisions on the findings" (`blocked`), "Code waiting for your approval" (`blocked`), and `done` with the pull request at the end.
 
 ## 1. Find the contract and the change
 
@@ -125,7 +125,7 @@ Write it from the code review's report in the last round. A report is a claim: o
 
 If the spec's non-functional requirements say how the change is rolled out and rolled back, say whether the code matches. If the repo doesn't show how it is deployed and the answer depends on it, ask. Don't fill in what a typical setup would do.
 
-#### In Coqo: a walkthrough
+### In Coqo: a walkthrough
 
 In Coqo, the first two parts are the reader's path through the code, and that is a walkthrough. Publish it with `publish_walkthrough`, following Coqo's built-in `coqo-walkthrough` skill (`/coqo:walkthrough`): read it and do what it says about the scope, the steps in reading order, covering every hunk and publishing again until coverage is complete. This skill adds:
 

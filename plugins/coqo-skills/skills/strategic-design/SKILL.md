@@ -23,7 +23,7 @@ Reading code, running tests and carrying out steps the approved plan already des
 
 A subagent can't ask the developer, so it asks you: it stops and returns the question, and you pass it on. Never answer for the developer.
 
-In Coqo, a question about particular lines (why the code is built this way, whether a behavior is intended) is asked with `ask_question`, anchored to them; other questions in the chat. The `implement` skill owns how this plugin works in Coqo and without it ("Working in Coqo"). Set the status as you go: "Designing: mapping the change", "Designing the skeleton", "Refactoring, step 1 of 2".
+In Coqo, a question about particular lines (why the code is built this way, whether a behavior is intended) is asked with `ask_question`, anchored to them; other questions in the chat. The `implement` skill owns how this plugin works in Coqo and without it ("Working in Coqo"). You are in Coqo when the `coqo-editor` tools (`mcp__coqo-editor__<tool>`) are available. They may be deferred, listed by name only: search your tools for `coqo-editor` and load them before you decide they aren't there. Read `implement`'s section when this skill runs on its own; without the tools, do what each step says for outside Coqo and don't mention Coqo. Set the status as you go: "Designing: mapping the change", "Designing the skeleton", "Refactoring, step 1 of 2".
 
 ## Where the documents live
 

@@ -13,7 +13,7 @@ This skill never edits code, creates branches or writes to the tracker. The only
 
 No assumptions. If something is unclear, contradictory or missing, ask the developer. Never pick an interpretation yourself, and never fill a gap with what seems likely. Reading code, reading the ticket, fetching from the remote and running read-only commands need no permission. Deciding what the feature should do always does.
 
-This skill works in Coqo and outside it. The `implement` skill owns the rules for both ("Working in Coqo"); step 4 and step 5 say what changes here. In Coqo, set the status as you go: "Refining: reading the code", "Refining: waiting for your answers" (`state: "blocked"`), "Spec waiting for your approval" (`blocked`).
+This skill works in Coqo and outside it. The `implement` skill owns the rules for both ("Working in Coqo"); step 4 and step 5 say what changes here. You are in Coqo when the `coqo-editor` tools (`mcp__coqo-editor__<tool>`) are available. They may be deferred, listed by name only: search your tools for `coqo-editor` and load them before you decide they aren't there. Read `implement`'s section when this skill runs on its own; without the tools, do what the step says for outside Coqo and don't mention Coqo. In Coqo, set the status as you go: "Refining: reading the code", "Refining: waiting for your answers" (`state: "blocked"`), "Spec waiting for your approval" (`blocked`).
 
 ## Where the documents live
 

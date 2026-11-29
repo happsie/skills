@@ -15,7 +15,7 @@ Reading the pull request, its comments, the check logs and the code needs no per
 
 Never do these to get a check green or a thread closed: weaken, change, skip or disable a test, switch off a check or add an ignore rule for it, rerun a check hoping it passes, or widen the scope past what the comment asked for. The `implement` skill owns the full rule ("The ask rule"), and it holds here.
 
-This skill works in Coqo and outside it; `implement` owns the rules for both ("Working in Coqo"). In Coqo, set the status as you go: "Revising: reading the review", "Revising: your decisions" (`blocked`), "Revising: fixing thread 3 of 5", and `done` at the end of the round.
+This skill works in Coqo and outside it; `implement` owns the rules for both ("Working in Coqo"). You are in Coqo when the `coqo-editor` tools (`mcp__coqo-editor__<tool>`) are available. They may be deferred, listed by name only: search your tools for `coqo-editor` and load them before you decide they aren't there. Read `implement`'s section when this skill runs on its own; without the tools, do what the step says for outside Coqo and don't mention Coqo. In Coqo, set the status as you go: "Revising: reading the review", "Revising: your decisions" (`blocked`), "Revising: fixing thread 3 of 5", and `done` at the end of the round.
 
 ## Two kinds of review
 

@@ -28,7 +28,7 @@ Never do these to get past a problem: weaken, change, skip or disable a test, tr
 
 In a quick fix most questions mean the same thing: this is not a quick fix. See "When it stops being quick".
 
-This skill works in Coqo and outside it; the `implement` skill owns the rules for both ("Working in Coqo"). In Coqo, set the status at each step: "Quick fix: reading the code", "Quick fix: spec waiting for your approval" (`blocked`), "Quick fix: test first", "Delivering". A quick fix stays in the chat it started in: its worktree is not opened as a workspace of its own.
+This skill works in Coqo and outside it; the `implement` skill owns the rules for both ("Working in Coqo"). You are in Coqo when the `coqo-editor` tools (`mcp__coqo-editor__<tool>`) are available. They may be deferred, listed by name only: search your tools for `coqo-editor` and load them before you decide they aren't there. Read `implement`'s section when this skill runs on its own; without the tools, do what the step says for outside Coqo and don't mention Coqo. In Coqo, set the status at each step: "Quick fix: reading the code", "Quick fix: spec waiting for your approval" (`blocked`), "Quick fix: test first", "Delivering". A quick fix stays in the chat it started in: its worktree is not opened as a workspace of its own.
 
 ## What counts as a quick fix
 

@@ -17,7 +17,7 @@ A cause is never assumed either. Until it is proven it is a hypothesis, and it i
 
 ## In Coqo
 
-This skill works in Coqo and outside it; the `implement` skill owns the rules for both ("Working in Coqo"). In Coqo:
+This skill works in Coqo and outside it; the `implement` skill owns the rules for both ("Working in Coqo"). You are in Coqo when the `coqo-editor` tools (`mcp__coqo-editor__<tool>`) are available. They may be deferred, listed by name only: search your tools for `coqo-editor` and load them before you decide they aren't there. Read `implement`'s section when this skill runs on its own; without the tools, do what the step says for outside Coqo and don't mention Coqo. In Coqo:
 
 - **"This", "here", "the selection".** When the developer points at code without naming it, call `editor_context` first and start from their file, selection and cursor, instead of guessing which code they mean.
 - **Questions about particular code** ("is this value meant to be in minutes?", "is this path still used?") are an `ask_question` anchored to those lines. Questions about the symptom, the environment or access go in the chat.
