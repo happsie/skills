@@ -1,7 +1,7 @@
 {
   "name": "coqo-skills",
-  "version": "0.1.0",
-  "description": "Skills for working inside Coqo, using the coqo-editor MCP tools.",
+  "version": "0.2.0",
+  "description": "Skills that take work from idea to a checked pull request: refine, design, build test-first, deliver, revise, retro. Through Coqo's editor tools in Coqo (anchored questions, skeletons, walkthroughs, notes), through the chat everywhere else.",
   "author": { "name": "happsie" },
   "homepage": "https://github.com/happsie/coqo-skills",
   "license": "Apache-2.0"

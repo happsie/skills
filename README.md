@@ -1,50 +1,82 @@
 # coqo-skills
 
-[Claude Code](https://docs.claude.com/en/docs/claude-code/overview) skills for working inside [Coqo](https://github.com/happsie/coqo). They use the `coqo-editor` MCP tools that Coqo gives its own Claude sessions: anchored questions, notes on code, reveal, walkthroughs and skeletons.
+[Claude Code](https://docs.claude.com/en/docs/claude-code/overview) skills that take work from an idea to a checked pull request, and do it through [Coqo](https://github.com/happsie/coqo) where Coqo does it better: questions pinned to the code they are about, findings as notes on their lines, the design as a skeleton you review in the code, and the change as a walkthrough you replay step by step.
+
+They work without Coqo too. Each skill checks whether Coqo's `coqo-editor` tools are there, and when they aren't it does the same step in the chat: questions in the chat or with Claude Code's question tool, a plan you approve in the chat, a written description of the change. So this library is a full replacement for the [happsie skills](https://github.com/happsie/skills) it was ported from, on any machine.
 
 This repo is a Claude Code **plugin marketplace**. Coqo never installs anything into your Claude Code configuration: you add it yourself.
 
 ## Install
 
-In Claude Code:
+Install **one** of the two libraries, this one or `happsie`, not both. They have the same skills under the same names, and two descriptions for each would compete for the same requests. If you have `happsie` installed, remove it first:
+
+```
+/plugin uninstall happsie@happsie-skills
+```
+
+Then, in Claude Code:
 
 ```
 /plugin marketplace add happsie/coqo-skills
 /plugin install coqo-skills@coqo-skills
 ```
 
-The skills then show up in every Claude Code session, including Coqo's chats. In a session outside Coqo they can't reach the editor, and they say so.
+The skills show up in every Claude Code session, Coqo's chats included (Coqo's Claude sessions load your own plugins). Update later with `/plugin marketplace update coqo-skills`.
 
-To update, run `/plugin marketplace update coqo-skills`.
+## Workflow
 
-## Coqo's built-in skills
+How the skills fit together. `implement` runs `refine`, `strategic-design`, the build and `deliver` in order, and each of them also works on its own. `quick-fix` is the short path for a small, local change: a short spec, one approval, a test first, then the same checks in `deliver`. `deliver` has two fresh subagents look at the diff, one against the spec and one as a code reviewer, and describes the change (how it changed, what happens when it is deployed, whether it can be reverted) before you approve the code. After the pull request is open, `revise` handles review comments and failing checks under the same rules, and once it is merged `retro` turns what was found along the way into lessons for the coding standards, the glossary and the ADRs, and `cleanup` removes the worktrees and branches the work left behind. The code is written in a git worktree per piece of work, so your own checkout stays free while it builds.
 
-Coqo ships its own skills with the editor (`/coqo:walkthrough` today, `/coqo:skeleton` soon), versioned with Coqo's tools. They live in the [coqo repo](https://github.com/happsie/coqo/tree/main/integrations/claude-code/coqo-plugin), not here. This repo is for skills on top of them. Don't reuse their names: anything starting with `coqo-walkthrough` or `coqo-skeleton`.
+The spec, the plan and the findings are files, so a long piece of work doesn't depend on one long conversation. At each approval, and whenever the context is getting full, the skills say that it is a good time to clear it and give you the prompt to paste into the new chat, which picks the work up from the files.
 
-## The tools a skill can use
+![Workflow flowchart](docs/workflow.svg)
+
+### In Coqo
+
+The steps and the approvals are the same; where they happen changes.
+
+- **Questions sit at the code.** `refine` asks its questions about the code with `ask_question`, anchored to the lines each one affects, so you answer with the code in view. Questions that aren't about lines (why, scope, a glossary term) stay in the chat.
+- **You can follow along.** Each stage sets the chat's status line ("Refining", "Designing the skeleton", "Building step 2 of 4", "Delivering"), and the spec's acceptance criteria are in the session panel by their ids, set to met or failed by the spec check.
+- **The work gets its own worktree, and its own chat.** Once the spec is approved, the worktree is made and shows in the project's worktree switcher. The rest of the work runs in a new chat there: Coqo writes an approved skeleton's stubs, and computes a walkthrough, in the chat's own workspace.
+- **The design is a skeleton.** `strategic-design` proposes the feature's shape and flow with `propose_skeleton` (Coqo 0.1.2 or later), following Coqo's `coqo-skeleton` skill. You review, edit and approve it in the code, and the build fills it in. `plan.md` keeps the reasons and names the skeleton.
+- **The change is a walkthrough.** `deliver` puts each reviewer finding on its lines with `annotate`, and publishes the reader's path through the change with `publish_walkthrough`, following Coqo's `coqo-walkthrough` skill. You still approve the code explicitly before anything is pushed.
+- **Review threads get answers in place.** Comments you send from Coqo's diff view go through `revise`, and each thread gets one reply with `reply_to_review` once it is done.
+
+Coqo's principle is care over speed: the moments where you read, decide and understand are the point. No skill here skips an approval, presents one as a formality, or answers a question or approves a skeleton for you.
+
+## The tools the skills use
 
 In Coqo's sessions the tools are named `mcp__coqo-editor__<tool>`:
 
-| Tool | What it does |
-|---|---|
-| `editor_context` | The user's current file, selection and cursor |
-| `editor_reveal` | Show the user some code: open the file and scroll to the lines |
-| `ask_question` / `await_answer` | Ask the user a question anchored to specific lines, and wait for the answer |
-| `annotate` | A non-blocking note on lines |
-| `set_status` / `set_acceptance_criteria` | What the agent is doing now, and what "done" means |
-| `publish_walkthrough` | Publish a code walkthrough that Coqo replays step by step |
-| `reply_to_review` | Reply to a thread of a Coqo review |
-| `propose_skeleton` | Propose a change's skeleton (shape and flow) and wait for the user's approval (coming in Coqo 0.1.2) |
+| Tool | What it does | Used by |
+|---|---|---|
+| `editor_context` | The user's current file, selection and cursor, and the workspace's roots | `investigate` ("this", "here"); `strategic-design` and `deliver` check which workspace they are in |
+| `editor_reveal` | Show the user some code: open the file and scroll to the lines | `quick-fix` (the fix), `investigate` (the cause) |
+| `ask_question` / `await_answer` | Ask the user a question anchored to specific lines, and wait for the answer | `refine`, `quick-fix` (one at most), `implement` (a build question about lines), `strategic-design`, `investigate`, `revise` |
+| `annotate` | A non-blocking note on lines | `deliver` (the reviewers' findings), `investigate` (the cause and the evidence) |
+| `set_status` / `set_acceptance_criteria` | What the agent is doing now, and what "done" means | every skill that builds or checks; the criteria from `refine` on, set by `deliver` |
+| `publish_walkthrough` | Publish a code walkthrough that Coqo replays step by step | `deliver` |
+| `reply_to_review` | Reply to a thread of a Coqo review | `revise` |
+| `propose_skeleton` / `await_skeleton` | Propose a change's skeleton (shape and flow) and wait for the user's review (Coqo 0.1.2) | `strategic-design` |
 
-The schemas are MCP resources, for example `coqo://schemas/walkthrough.json`.
+The schemas are MCP resources, for example `coqo://schemas/walkthrough.json`. Without these tools, every row above has a fallback in the chat.
 
-## Adding a skill
+## Coqo's built-in skills
 
-1. Add a folder under `plugins/coqo-skills/skills/<skill-name>/` with a `SKILL.md`: YAML front matter with `name` and `description`, then the instructions. The description decides when Claude uses the skill, so say when to use it and when not to.
-2. Bump `version` in `plugins/coqo-skills/.claude-plugin/plugin.json`.
-3. Push, then run `/plugin marketplace update coqo-skills` in Claude Code.
+Coqo ships its own skills with the editor: `coqo-walkthrough` (`/coqo:walkthrough`) and, from Coqo 0.1.2, `coqo-skeleton` (`/coqo:skeleton`). They are versioned with Coqo's tools and live in the [coqo repo](https://github.com/happsie/coqo/tree/main/integrations/claude-code/coqo-plugin), not here. `deliver` and `strategic-design` follow them by name instead of repeating their rules. Don't reuse their names for a skill in this repo: nothing starting with `coqo-walkthrough` or `coqo-skeleton`.
 
-`coqo-explain-here` is an example: keep it, change it or delete it.
+## Add a skill
+
+Skills live in `plugins/coqo-skills/skills/`. Create `plugins/coqo-skills/skills/<name>/SKILL.md` with `name` and `description` frontmatter. It shows up as `coqo-skills:<name>`. Say what it does in Coqo and what it does without Coqo (`implement`'s "Working in Coqo" has the rules), add it to `docs/workflow.py` and regenerate the flowchart, and bump `version` in `plugins/coqo-skills/.claude-plugin/plugin.json` (see `CLAUDE.md`).
+
+## Develop locally
+
+```
+claude plugin validate .
+/plugin marketplace add /path/to/this/repo
+```
+
+The evals are in `plugins/coqo-skills/evals/`; `CLAUDE.md` says how to run them. The cases that run "in Coqo" use a stand-in for the `coqo-editor` server, so they need no Coqo.
 
 ## Licence
 

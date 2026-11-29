@@ -2,13 +2,13 @@
   "name": "coqo-skills",
   "owner": { "name": "happsie" },
   "metadata": {
-    "description": "Claude Code skills that use Coqo's editor tools (coqo-editor MCP): anchored questions, notes, reveal, walkthroughs, skeletons."
+    "description": "Claude Code skills from idea to pull request, worked through Coqo's editor tools (anchored questions, skeletons, walkthroughs, notes) and through the chat without Coqo."
   },
   "plugins": [
     {
       "name": "coqo-skills",
       "source": "./plugins/coqo-skills",
-      "description": "Skills for working inside Coqo: they use the coqo-editor MCP tools that Coqo gives its Claude sessions."
+      "description": "Refine, design, build, deliver, revise, retro and cleanup: in Coqo through its editor tools, elsewhere through the chat. Replaces the happsie skills; install one or the other."
     }
   ]
 }
