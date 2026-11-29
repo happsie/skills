@@ -17,6 +17,8 @@ No assumptions. The developer makes the decision and you write down what they de
 - Nothing is written to the ADR folder before the developer has approved the text.
 - An accepted ADR is not rewritten. When a decision changes, a new ADR supersedes the old one, so the history stays readable.
 
+This skill works the same in Coqo and outside it. An ADR is text the developer approves as a whole, so the draft, the questions about the reasoning and the approval stay in the chat, also in Coqo. When the decision is about particular code, the draft names it with `file:line`; in Coqo you may show it with `editor_reveal` once, and nothing more.
+
 ## What gets an ADR
 
 A decision gets one when someone reading the code later would ask "why is it like this?" and the code can't answer. Signs:

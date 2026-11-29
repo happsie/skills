@@ -1,6 +1,6 @@
 ---
 name: investigate
-description: Find the cause of a problem when nobody knows it yet. Pins down the symptom, collects evidence, tests hypotheses one at a time, and ends with either a proven cause and a way to reproduce it, or an honest account of what was ruled out. Never fixes anything. If the problem has no ticket yet, it ends by drafting one through ticket-creator. Use when the user says "investigate this", "why is this happening", "why is this slow", "this fails sometimes", "it's flaky", "I can't reproduce this", "find the root cause", "debug this", "what is going on with X", or when the implement skill can't get a bug to reproduce. Not for bugs with a known cause; those go straight to implement.
+description: Find the cause of a problem when nobody knows it yet. Pins down the symptom, collects evidence, tests hypotheses one at a time, and ends with either a proven cause and a way to reproduce it, or an honest account of what was ruled out. Never fixes anything. If the problem has no ticket yet, it ends by drafting one through ticket-creator. In Coqo it starts from the code the user is looking at when they say "this" or "here" (editor_context), leaves the cause and the evidence as annotate notes on the lines, shows the cause with editor_reveal, and puts the summary in the chat; elsewhere all of it goes in the chat. Use when the user says "investigate this", "why is this happening", "why is this slow", "this fails sometimes", "it's flaky", "I can't reproduce this", "find the root cause", "debug this", "what is going on with X", or when the implement skill can't get a bug to reproduce. Not for bugs with a known cause; those go straight to implement.
 ---
 
 # Investigate
@@ -13,7 +13,16 @@ This skill changes nothing that lasts. It may add logging, write throwaway scrip
 
 No assumptions. Ask the developer when the symptom is unclear, when you need access you don't have, and before any experiment that could affect something shared: writing data, restarting a service, putting load on an environment other people use. Reading code, logs, metrics and data, and experimenting on your own machine, need no permission.
 
-A cause is never assumed either. Until it is proven it is a hypothesis, and it is called that in everything you write.
+A cause is never assumed either. Until it is proven it is a hypothesis, and it is called that in everything you write, a note in Coqo included.
+
+## In Coqo
+
+This skill works in Coqo and outside it; the `implement` skill owns the rules for both ("Working in Coqo"). In Coqo:
+
+- **"This", "here", "the selection".** When the developer points at code without naming it, call `editor_context` first and start from their file, selection and cursor, instead of guessing which code they mean.
+- **Questions about particular code** ("is this value meant to be in minutes?", "is this path still used?") are an `ask_question` anchored to those lines. Questions about the symptom, the environment or access go in the chat.
+- **Status.** "Investigating: collecting evidence", "Investigating: hypothesis 2 of 5" (with `progress`), "Investigating: waiting for you" (`blocked`) when an experiment needs a go-ahead, and `done` with the outcome.
+- **Findings on the lines, in step 6.** See there. They are anchored only where the lines on disk in the session's workspace are the code that was investigated. A note in the investigation's worktree would point at nothing once it is removed, and a note on checkout lines that differ from the commit that runs would pin the evidence to the wrong code.
 
 ## Where the notes live
 
@@ -116,6 +125,15 @@ Finish `investigation.md` and post it in the chat:
 - **Ruled out:** each hypothesis that was tested and what disproved it.
 - **Open questions:** what is still unexplained.
 - **Next step:** a recommendation. Usually to fix it with `implement`, which starts from the reproduction as its failing test. Sometimes that the cause lies outside the code, or that it isn't worth fixing.
+
+In Coqo, put the findings on the code and keep the chat to the summary:
+
+- **The cause**, when it is proven: an `annotate` note on its lines with `severity: "warning"`, saying what goes wrong there, the evidence in a sentence (the output, the log line), and the path of `investigation.md`. Then `editor_reveal` those lines, once, so the developer sees the cause in place.
+- **The evidence that matters**, at most a few notes with `severity: "info"`: the line that shows the difference between a failing and a working case, the place a ruled-out hypothesis pointed at and why it is ruled out (so nobody suspects it again).
+- **A cause that is not found** gets no warning note. The leading hypotheses can have an `info` note each, worded as hypotheses.
+- **In the chat**, `investigation.md` as above, with each note's `file:line` where it applies. It is still the full record; the notes point into it, they don't replace it.
+
+Outside Coqo, or where the lines are not the code that was investigated (see "In Coqo"), the chat and `investigation.md` hold all of it.
 
 ## 7. Get it into the tracker
 

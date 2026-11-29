@@ -21,6 +21,8 @@ Repo-level docs always win. If a repo has its own glossary, ADRs or coding stand
 
 The skill is safe to re-run. Use the same steps to add repos later.
 
+In Coqo, the home repo is a workspace of its own. Coqo's editor tools reach only that workspace's folder roots, and the repos in `.claude/settings.json` are not among them, so anchored questions, notes and reveals in those repos fall back to `file:line` in the chat (`implement`, "Working in Coqo"). The worktrees under `work/<key>/worktrees/` are inside the home repo and are reached, and each is listed in its own repo's worktree switcher. Say this in the report.
+
 ## 1. Collect inputs
 
 - **Home directory.** Default is the current directory. It must not be inside one of the repos it indexes. If the current directory is itself a code repo, stop and ask where the home repo should live.

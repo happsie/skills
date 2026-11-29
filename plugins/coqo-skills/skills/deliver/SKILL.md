@@ -1,6 +1,6 @@
 ---
 name: deliver
-description: Close out finished work. Has two independent subagents with a fresh context look at the diff, one that checks it against the approved spec, criterion by criterion, and one that reviews the code for bugs and departures from the repo's coding standards. Then describes the change for the developer to approve the code from (how it changed, what happens when it is deployed, whether it can be reverted), opens the pull request with a description built from the spec and links it on the ticket. Use when the user says "deliver this", "ship it", "open the PR", "create a pull request", "wrap this up", "are we done", "check this against the spec", "did we build what we agreed", or when the build in the implement or quick-fix skill has finished. Works with any code host and tracker (GitHub, GitLab, Jira, Linear, ...). Not for work that is still being built, not for reviewing a pull request someone else opened, and not for review comments or failing checks on a pull request that is already open (revise).
+description: Close out finished work. Has two independent subagents with a fresh context look at the diff, one that checks it against the approved spec, criterion by criterion, and one that reviews the code for bugs and departures from the repo's coding standards. Then describes the change for the developer to approve the code from (how it changed, what happens when it is deployed, whether it can be reverted), opens the pull request with a description built from the spec and links it on the ticket. In Coqo the review's findings become annotate notes on their lines, each acceptance criterion is set from the spec check, and the description of the change is a walkthrough published with publish_walkthrough (following Coqo's coqo-walkthrough skill); elsewhere both go in the chat. The approval of the code stays explicit either way. Use when the user says "deliver this", "ship it", "open the PR", "create a pull request", "wrap this up", "are we done", "check this against the spec", "did we build what we agreed", or when the build in the implement or quick-fix skill has finished. Works with any code host and tracker (GitHub, GitLab, Jira, Linear, ...). Not for work that is still being built, not for reviewing a pull request someone else opened, and not for review comments or failing checks on a pull request that is already open (revise).
 ---
 
 # Deliver
@@ -15,6 +15,8 @@ Then the developer gets a description of the change to approve the code from, an
 ## The ask rule
 
 No assumptions. The verdicts go to the developer as they came back. What to do about a criterion that isn't met or a finding from the review is their decision, and nothing is pushed or posted before they approve it.
+
+This skill works in Coqo and outside it; the `implement` skill owns the rules for both ("Working in Coqo"). In Coqo, set the status as you go: "Delivering: checks running", "Delivering: your decisions on the findings" (`blocked`), "Code waiting for your approval" (`blocked`), and `done` with the pull request at the end.
 
 ## 1. Find the contract and the change
 
@@ -96,6 +98,13 @@ Instructions for the subagent, to pass on as they are:
 
 Post both verdicts to the developer as they came back: every criterion and requirement with its status and evidence, the language and decision findings, every finding from the code review with its mark, and everything else. Don't summarize away a finding, reword it into something milder, or drop one because you know the explanation. If you disagree with a finding, show it anyway and say why you disagree; the developer decides.
 
+In Coqo, the findings go where they are about, and the chat holds what the developer decides from:
+
+- **Each finding with a `file:line`** in the session's roots becomes an `annotate` note on those lines, holding the finding as the subagent wrote it: its mark, what is wrong and the input or situation that shows it, and who found it. Start the note with the round and the mark ("Review, round 1, bug: ..."), so a note from an earlier round can be told apart once its code is fixed. A **bug** and a **not met** criterion get `severity: "warning"`; a departure, a doubt, a language or decision finding get `info`. Open the lines before you anchor: if they don't say what the finding says, tell the developer that, rather than pin the note somewhere else.
+- **The criteria** are set with `set_acceptance_criteria`, by the spec's ids: **met** as `met`, **not met** as `failed`, **can't tell** as `unknown`, each with its evidence (the code and the test, with path and line, and the subagent's sentence of reasoning). They show in the session panel, and the walkthrough refers to them.
+- **In the chat**, a numbered list with one line per finding: its mark, the `file:line` (a note is there in Coqo) and what is wrong in a sentence. Then the criteria verdicts in a line each, and whatever has no line to sit on: test, build and lint results with the output of any failure, changes outside the spec, anything that would make a checker hesitate. That list is what the developer decides each point from, so nothing is left out of it; the detail is on the lines, and isn't pasted again.
+- **Outside Coqo**, or for a finding outside the session's roots, everything goes in the chat as above.
+
 Add every finding to `findings.md` in the work's folder, and the developer's decision on it once they have made it. Do this for each round, also for findings that get fixed before the pull request: those are the ones nobody remembers afterwards. The `retro` skill owns the format ("The findings log") and turns the log into lessons later. Appending to it needs no permission.
 
 If everything is met and the review found nothing, go on to step 4.
@@ -116,6 +125,17 @@ Write it from the code review's report in the last round. A report is a claim: o
 
 If the spec's non-functional requirements say how the change is rolled out and rolled back, say whether the code matches. If the repo doesn't show how it is deployed and the answer depends on it, ask. Don't fill in what a typical setup would do.
 
+#### In Coqo: a walkthrough
+
+In Coqo, the first two parts are the reader's path through the code, and that is a walkthrough. Publish it with `publish_walkthrough`, following Coqo's built-in `coqo-walkthrough` skill (`/coqo:walkthrough`): read it and do what it says about the scope, the steps in reading order, covering every hunk and publishing again until coverage is complete. This skill adds:
+
+- **Where.** A walkthrough's diff is computed in the session's own workspace, so publish it from a chat in the work's worktree (`implement`, "Move to the worktree's workspace"; `editor_context` lists the roots). The scope is `commits`: `base` is the commit where the branch left the branch it merges into (`git merge-base <target> HEAD`, so that what happened on the target since is not shown as part of this change), and `head` is the branch. From any other workspace, describe the change in the chat instead. So too for a change of a line or two, which needs no walkthrough.
+- **From what.** "How the code changed" becomes the steps, each with `what` and `why`. "Where to look" becomes the `risks` of the steps it is about, the riskiest as `high`. Each step's `criteria_refs` names the spec's criteria it serves (registered with `set_acceptance_criteria`), and the `summary` says which are not met, if any. The code review's report is the source, and as above it is a claim: open the lines before a step says what they do.
+- **The skeleton.** If the work had an approved skeleton, Coqo's result leads with any drift from it: files, public symbols or signatures that changed, flow steps with no code, code outside every element. Explain each in the step it belongs to, list it in the chat, and add it to `findings.md`. Drift that nobody approved is a finding for the developer, not something to word away.
+- **In the chat**, tell the developer the walkthrough is published and how many steps it has, and don't repeat it. Then the last three parts below it: when it is deployed, whether it can be reverted, and what is not verified. Those are about the change as a whole, not about lines.
+
+A revised change after `revise` publishes again with the same title and scope, which replaces the walkthrough in place.
+
 ## 5. Open the pull request
 
 Write the description from the spec, not from the commit log:
@@ -132,7 +152,7 @@ Follow the repo's pull request template and title conventions if it has them. Le
 
 Work that changes several repos gets one pull request per repo. Each description covers that repo's part, names the others, and says in which order they are merged and deployed, from step 4. A reviewer who sees one of them has to know that it is not the whole change.
 
-Post the description of the change from step 4 in the chat, then the pull request's title and description, with the branch and the target it will merge into. If the work has a ticket, say also how the pull request will be linked on it in step 6: through a link field, or with a comment, and then show the comment's text. Wait for an explicit approval. It covers the code as step 4 describes it, the push, the pull request and that one link on the ticket. Then push the branch and open the pull request with whatever is available: `gh`, `glab`, a code host MCP server.
+Post the description of the change from step 4 in the chat (in Coqo: the walkthrough, and the deploy, revert and not-verified parts in the chat), then the pull request's title and description, with the branch and the target it will merge into. If the work has a ticket, say also how the pull request will be linked on it in step 6: through a link field, or with a comment, and then show the comment's text. Wait for an explicit approval. It covers the code as step 4 describes it, the push, the pull request and that one link on the ticket. Ask for it in the chat, in Coqo too, and ask for it as what it is: an approval of the code the walkthrough shows. Don't present the walkthrough as optional reading, and don't offer to push "to save time". A step the developer marked as a question in the walkthrough comes to you as a message: answer it before you take an approval as given. Then push the branch and open the pull request with whatever is available: `gh`, `glab`, a code host MCP server.
 
 Write the URL of each pull request under a **Pull requests** heading in `plan.md`, or in `spec.md` for a quick fix. That is how `revise`, `retro` and a session with a new context find them, and it leaves the file's status as it is.
 
@@ -154,4 +174,4 @@ Say what comes after: review comments and failing checks on the pull request are
 
 An open pull request is a point where the files hold everything, and what comes next may be days away. Say that the context can be cleared now, and give the prompts for what comes next, as `implement` describes ("Clear the context"): one that runs `revise` on this pull request, and one each for `retro` and `cleanup` on this work once it is merged.
 
-If the work has worktrees, list them and say that `cleanup` removes them, and the branches, once the work is merged. Don't remove them yourself: review comments get fixed there.
+If the work has worktrees, list them and say that `cleanup` removes them, and the branches, once the work is merged. Don't remove them yourself: review comments get fixed there. In Coqo, comments the developer makes in Coqo's diff view come back as a review; `revise` handles those too.

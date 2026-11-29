@@ -15,6 +15,8 @@ Nothing is written to the tracker before the user has approved the set. There ar
 
 No assumptions. How the work is sliced, what depends on what, and what is left out are the user's decisions. Recommend, then ask. Reading the tracker, the code and project docs needs no permission.
 
+Ask in the chat, or with the host's question tool, also in Coqo: slicing and links are about the set of tickets, not about lines of code, and the outline and the drafts are approved in the chat.
+
 ## 1. Understand the whole
 
 Gather the request the way `ticket-creator` does: free text, the conversation, ready-made ticket drafts, or an approved spec from `refine`. Ready-made drafts are input, not finished tickets: they still go through the slicing below and get rewritten into the `ticket-creator` format. If the input is an existing epic or ticket to break down, read it with its children, links and comments.

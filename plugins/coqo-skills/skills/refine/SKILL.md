@@ -1,6 +1,6 @@
 ---
 name: refine
-description: Refine a feature request, task or ticket into a spec the developer has approved, before any code is written. Reads the ticket and the code it touches, cross-checks them, and asks the developer about everything it would otherwise decide itself, even when the answer looks obvious or the request looks well defined. Also agrees on the domain terms and rules the work depends on and records them in the project's glossary. Use when the user asks to "refine this", "refine PROJ-123", "let's align on this ticket", "what's unclear about this feature", "grill me on this", or as the first phase of the implement skill. Input is free text or a ticket key from any tracker (Jira, GitHub, Linear, ...). Writes the spec to a file and updates the glossary; it never changes code. Not for finding the cause of a problem (investigate), and not for writing the ticket itself (ticket-creator).
+description: Refine a feature request, task or ticket into a spec the developer has approved, before any code is written. Reads the ticket and the code it touches, cross-checks them, and asks the developer about everything it would otherwise decide itself, even when the answer looks obvious or the request looks well defined. Also agrees on the domain terms and rules the work depends on and records them in the project's glossary. In Coqo, questions about the code are asked with ask_question anchored to the lines they affect, and the approved acceptance criteria are registered with set_acceptance_criteria; elsewhere it asks in the chat. Use when the user asks to "refine this", "refine PROJ-123", "let's align on this ticket", "what's unclear about this feature", "grill me on this", or as the first phase of the implement skill. Input is free text or a ticket key from any tracker (Jira, GitHub, Linear, ...). Writes the spec to a file and updates the glossary; it never changes code. Not for finding the cause of a problem (investigate), and not for writing the ticket itself (ticket-creator).
 ---
 
 # Refine
@@ -12,6 +12,8 @@ This skill never edits code, creates branches or writes to the tracker. The only
 ## The ask rule
 
 No assumptions. If something is unclear, contradictory or missing, ask the developer. Never pick an interpretation yourself, and never fill a gap with what seems likely. Reading code, reading the ticket, fetching from the remote and running read-only commands need no permission. Deciding what the feature should do always does.
+
+This skill works in Coqo and outside it. The `implement` skill owns the rules for both ("Working in Coqo"); step 4 and step 5 say what changes here. In Coqo, set the status as you go: "Refining: reading the code", "Refining: waiting for your answers" (`state: "blocked"`), "Spec waiting for your approval" (`blocked`).
 
 ## Where the documents live
 
@@ -150,7 +152,14 @@ Each question states:
 - The options.
 - Your recommended answer and why.
 
-When the host has a tool for asking the user questions with options to pick from (`AskUserQuestion` in Claude Code), use it. The developer answers with a click, which keeps many questions cheap. Such a tool has room for a short question and its options only, so first post what you found in the chat, numbered and with the references, then ask with the tool: one question per point, the recommended option first, in as many calls as its limits need. Without such a tool, post one numbered list.
+How to ask depends on where the point lives:
+
+- **In Coqo, a point about particular code** is an `ask_question` anchored to the lines it affects: the code that decides it, or the code the answer will change. That covers most product questions here: a case the request ignores, a consumer whose behavior changes, a default the code would pick, a contradiction between the request and the code. The developer answers with that code in view, which is the point. The question's text holds what you found (with the `file:line` and the quote), the options and your recommendation with its reason; `options` are short labels with the recommended one first, and the developer can always answer in their own words. Ask a whole round at once with `wait: false`, then collect the answers with `await_answer`, so the developer sees every open question in Coqo's questions panel and answers in the order they like. When two places disagree, anchor to the one the answer changes and quote the other. Follow "Anchor to the code it is about" in `implement`: when the code the work starts from differs from what is on disk (step 2), ask that point in the chat instead.
+- **In Coqo, list the round in the chat too**, one line per question with its `file:line`, so the developer sees the whole round in one place and nothing is asked only where they may not look. The detail is in the anchored question; don't repeat it.
+- **Everything not tied to lines**, in Coqo too: why the work matters, what is out of scope, the read-back of the non-functional points, a glossary term. When the host has a tool for asking the user questions with options to pick from (`AskUserQuestion` in Claude Code), use it. The developer answers with a click, which keeps many questions cheap. Such a tool has room for a short question and its options only, so first post what you found in the chat, numbered and with the references, then ask with the tool: one question per point, the recommended option first, in as many calls as its limits need. Without such a tool, post one numbered list.
+- **Outside Coqo**, every question goes the last way.
+
+Write each answer into the draft spec's Decisions as it comes in, wherever it was given. An answer that lives only in Coqo's questions panel is lost to the next session.
 
 A language question is a proposal: the term, its meaning, its rules and the words it replaces, written as the glossary entry would read. For a new term, ask the two questions from "The shared language", one term at a time: should it be added to the glossary, and is this definition correct. Post the full entry in the chat first, since the question tool has no room for it. If the developer corrects the definition, show the corrected entry and ask again until they say it is right. If they don't want the term in the glossary, it is still agreed for this work and stays in the spec only. Never settle a term or a rule yourself, and never let a request that breaks an agreed rule pass quietly. Either the request changes or the rule does, and the developer says which.
 
@@ -164,7 +173,7 @@ Write `spec.md` with the sections below, and post it in the chat as well:
 - **Type:** feature/change or bug.
 - **Today:** current behavior, with file references, and the commit and branch the code was read at.
 - **After:** target behavior.
-- **Acceptance criteria:** concrete, testable statements. Each one must be checkable by a test.
+- **Acceptance criteria:** concrete, testable statements, each with an id (`AC1`, `AC2`, ...). Each one must be checkable by a test. The ids stay the same for the life of the work: the build, the checks and, in Coqo, the session panel and the walkthrough refer to them. A removed criterion's id is not reused.
 - **Non-functional requirements:** one line each for security, performance, failure, observability, rollout and rollback, and dependencies, from the cross-check in step 3: what is required, or "no change" with the reason in a few words. Whatever a test can check is written as an acceptance criterion as well, so it is built test-first and checked like the rest.
 - **Out of scope:** what will not be touched.
 - **Language:** the terms this work depends on, each with its meaning, its rules and the words not to use for it, marked new, changed or existing. A new term also says whether the developer wanted it in the glossary or only in this spec. The rest of the spec uses these terms and no other words for the same things.
@@ -172,7 +181,9 @@ Write `spec.md` with the sections below, and post it in the chat as well:
 
 The spec has no assumptions section. Anything you would have put there is a question for step 4.
 
-Wait for an explicit approval. If the developer changes something, update the file and ask again. The spec is approved only when they say so; then set its status line and tell them the path.
+Wait for an explicit approval. If the developer changes something, update the file and ask again. The spec is approved only when they say so; then set its status line and tell them the path. The spec is a document, so its approval is asked for in the chat, also in Coqo. Answers to the anchored questions are not an approval of the spec.
+
+In Coqo, once it is approved, register its acceptance criteria with `set_acceptance_criteria` (`replace: true`), with the spec's ids and texts, all pending. If the spec changes and is approved again, register them again.
 
 ## 6. Update the glossary
 
@@ -199,4 +210,4 @@ When an approved spec changes later and is approved again, do this again.
 
 Tell the developer the path of the spec, which glossary files changed, and what happened with the ticket.
 
-An approved spec is a point where the files hold everything. When this skill runs on its own, say that this is a good time to clear the context, and give the prompt that continues the work with `strategic-design` or `implement`. The `implement` skill owns the rule ("Clear the context"), and says it itself when this skill runs as its first phase.
+An approved spec is a point where the files hold everything. When this skill runs on its own, say that this is a good time to clear the context, and give the prompt that continues the work with `strategic-design` or `implement`. In Coqo, set the status to `done` with the spec's path; the skill that picks the work up next makes the worktree and moves the work into its chat. The `implement` skill owns the rule ("Clear the context"), and says it itself when this skill runs as its first phase.

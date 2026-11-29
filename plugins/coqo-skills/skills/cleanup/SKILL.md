@@ -1,6 +1,6 @@
 ---
 name: cleanup
-description: Remove what a finished piece of work left behind on the developer's machine, which is the git worktrees it was built in and its local branches. Checks first that every pull request is merged, or that the developer says the work is dropped, shows anything that would be lost, and removes nothing before the developer has approved the list. Keeps the work's folder with the spec, the plan and the findings. Use when the user says "clean up", "clean up PROJ-123", "remove the worktrees", "delete the old branches", "this is merged, tidy up", "we dropped this one", "what work is still lying around", or when a pull request built with implement or quick-fix has been merged. Works on one piece of work, or on every finished one. Not for learning from the work (retro), not for work that is still in review (revise), and not for tidying code.
+description: Remove what a finished piece of work left behind on the developer's machine, which is the git worktrees it was built in and its local branches. Checks first that every pull request is merged, or that the developer says the work is dropped, shows anything that would be lost, and removes nothing before the developer has approved the list. Keeps the work's folder with the spec, the plan and the findings. In Coqo the removed worktrees disappear from the project's worktree switcher. Use when the user says "clean up", "clean up PROJ-123", "remove the worktrees", "delete the old branches", "this is merged, tidy up", "we dropped this one", "what work is still lying around", or when a pull request built with implement or quick-fix has been merged. Works on one piece of work, or on every finished one. Not for learning from the work (retro), not for work that is still in review (revise), and not for tidying code.
 ---
 
 # Cleanup
@@ -57,6 +57,10 @@ Two kinds of worktree are not the work's own:
 - One the `retro` skill made for lessons (`<repo_name>-retro`) belongs to a pull request of its own. Remove it when that one is merged, and leave it until then.
 - One left by an investigation that was never finished (`<repo_name>-investigate`) holds only experiments. List it and ask.
 
+Worktrees outside the work's folder are never this skill's, even when their branch name looks like the work's. In Coqo that includes the ones the developer made with Coqo's own "New worktree", which live beside the repo.
+
+In Coqo, say in the list that each removed worktree also leaves the project's worktree switcher, with its workspace and the chats in it. If the work's chat runs in the worktree's workspace (`implement`, "Move to the worktree's workspace"), recommend running this skill from a chat in the repo's main workspace instead, so the chat isn't removed from under itself.
+
 If `findings.md` has no Retro section, say that no retro has been run on this work. It can still be run afterwards, since it reads the folder and not the worktree.
 
 ## 5. Remove
@@ -67,6 +71,6 @@ Then note the date beside each path under Worktrees in `plan.md` or `spec.md`, s
 
 ## Report
 
-- What was removed: each worktree and each branch.
+- What was removed: each worktree and each branch. In Coqo, that they are gone from the worktree switcher too.
 - What was kept and why: the folder, an open pull request, anything the developer chose to keep.
 - Work that was left alone because it isn't finished.

@@ -19,6 +19,8 @@ The one exception is when `ticket-orchestrator` sent you here to read the ticket
 
 No assumptions. If the request doesn't say why the work matters, what done looks like, or where the ticket belongs, ask. Never fill a gap with what seems likely. Reading the tracker, the code and project docs needs no permission.
 
+Ask in the chat, or with the host's question tool, also in Coqo: a ticket is plain language about what a user gets, so its questions are not about lines of code, and its draft is approved as a whole in the chat.
+
 ## Plain language
 
 The ticket describes what the user or the business gets, in the words they would use themselves. It does not describe how to build it.

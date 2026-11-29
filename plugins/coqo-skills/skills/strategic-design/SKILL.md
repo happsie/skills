@@ -1,6 +1,6 @@
 ---
 name: strategic-design
-description: Strategic programming step between agreed requirements and writing the feature. Takes an approved spec, maps the code changes the feature needs, and asks whether the code would be healthier if it were refactored first so the feature becomes a small, obvious change. Proposes a preparatory refactor (or says none is needed), gets it approved, and carries it out without changing behavior or the expected results of existing tests. Decisions the plan makes that deserve an ADR are recorded once the plan is approved. Use when the user asks "should we refactor first", "do a strategic analysis", "design this before we build it", "prep refactor for this feature", "make the change easy first", or as the second phase of the implement skill. Not for agreeing on what to build (refine), and not for cleanup that no feature needs.
+description: Strategic programming step between agreed requirements and writing the feature. Takes an approved spec, maps the code changes the feature needs, and asks whether the code would be healthier if it were refactored first so the feature becomes a small, obvious change. Proposes a preparatory refactor (or says none is needed), gets it approved, and carries it out without changing behavior or the expected results of existing tests. Decisions the plan makes that deserve an ADR are recorded once the plan is approved. In Coqo 0.1.2 or later the feature's design is a skeleton proposed with propose_skeleton, which the developer reviews, edits and approves in the code, and plan.md keeps the reasons and links it; elsewhere the plan is approved in the chat. Use when the user asks "should we refactor first", "do a strategic analysis", "design this before we build it", "prep refactor for this feature", "make the change easy first", or as the second phase of the implement skill. Not for agreeing on what to build (refine), and not for cleanup that no feature needs.
 ---
 
 # Strategic design
@@ -22,6 +22,8 @@ No assumptions. Stop and ask the developer when:
 Reading code, running tests and carrying out steps the approved plan already describes need no permission. When you ask, say what you found, the options, and what you recommend.
 
 A subagent can't ask the developer, so it asks you: it stops and returns the question, and you pass it on. Never answer for the developer.
+
+In Coqo, a question about particular lines (why the code is built this way, whether a behavior is intended) is asked with `ask_question`, anchored to them; other questions in the chat. The `implement` skill owns how this plugin works in Coqo and without it ("Working in Coqo"). Set the status as you go: "Designing: mapping the change", "Designing the skeleton", "Refactoring, step 1 of 2".
 
 ## Where the documents live
 
@@ -79,7 +81,7 @@ A refactor is only safe if tests pin the current behavior.
 - Find the tests that cover the code to be refactored and run them. They must be green before anything changes. If any are red, stop and ask.
 - Where coverage is missing or thin, plan characterization tests: tests that pin what the code does today, written and green before the refactor starts. They record current behavior, including behavior that looks wrong. Report anything that looks wrong; don't fix it.
 
-These runs are in the developer's checkout, since the worktree doesn't exist before the plan is approved. They show whether there is a safety net. The baseline that counts is run again in the worktree before the first change (`implement`, "Work in a worktree").
+These runs are in the developer's checkout, since the worktree doesn't exist before the plan is approved. In Coqo it already does, and they run there. They show whether there is a safety net. The baseline that counts is run again in the worktree before the first change (`implement`, "Work in a worktree").
 
 ## 5. Present the plan and get it approved
 
@@ -91,12 +93,42 @@ Write `plan.md` next to the spec with the sections below, and post it in the cha
 - **Characterization tests:** which ones to add first, and what they pin.
 - **Test commands:** the test layers from step 4, each with the exact command that runs it and what it needs.
 - **Names:** the domain names the plan adds or renames, each with the term from the spec it stands for. Existing names on the feature's path that keep a word the spec says not to use are listed too, with the reason they stay.
-- **Feature steps:** how the feature gets built once the code has its new shape. Ordered, each one tied to acceptance criteria from the spec. Every non-functional requirement in the spec that asks for something belongs to a step too, including the ones no test can check, such as a log line or the way back after a deploy. In `implement`, each step is built by a subagent that starts with nothing but the spec, the plan and that step, so write every step for a reader who hasn't seen this conversation: the files and symbols it touches with `file:line`, what exists when it starts, what must be true when it is done, and what it leaves for later steps. Make each step small enough to build and test in one sitting, and leave the tests green at the end of it.
+- **Feature steps:** how the feature gets built once the code has its new shape. Ordered, each one tied to acceptance criteria from the spec. Every non-functional requirement in the spec that asks for something belongs to a step too, including the ones no test can check, such as a log line or the way back after a deploy. In `implement`, each step is built by a subagent that starts with nothing but the spec, the plan and that step, so write every step for a reader who hasn't seen this conversation: the files and symbols it touches with `file:line`, what exists when it starts, what must be true when it is done, and what it leaves for later steps. Make each step small enough to build and test in one sitting, and leave the tests green at the end of it. With a skeleton, each step also names the skeleton elements it fills in, and every element belongs to exactly one step.
 - **Decisions:** the decisions in this plan that deserve an ADR, judged by the `adr` skill's "What gets an ADR", including any from the spec's Decisions section. Each one states the context, the decision, the alternatives that lost and why, the consequences, and the ADR it supersedes if there is one. Most plans have none; say so instead of inventing one. If you don't know why an alternative lost, that is a question for the developer, not something to fill in.
 - **Risks and open questions.**
 - **Git:** branch name, the branch it starts from (the default branch unless the spec or the developer says otherwise), and where the commits fall. Refactor commits and feature commits are always separate. If the spec has new or changed terms that go into the glossary, and the glossary is a tracked file in the repo, writing them gets its own commit on the branch. So do ADRs written to a tracked folder in the repo.
+- **Skeleton** (in Coqo): the skeleton's id, its revision and its state once it is proposed, and the developer's answers to its decisions. Written as the review goes; it leaves the status line alone.
 
 Wait for an explicit approval. The developer may take the refactor, reject it, or cut it down. Update the file and confirm again after any change, then set its status line once approved. If they reject the refactor, the feature steps follow the tactical version.
+
+How the approval is given depends on where you are:
+
+- **Outside Coqo, or without `propose_skeleton`:** in the chat, as above. The plan describes the feature's shape in its Names and Feature steps.
+- **In Coqo, with no refactor:** the skeleton review is the plan's approval. Post `plan.md` in the chat first, so the developer has the reasons before the review opens, and say that approving the skeleton approves this plan as posted, and that anything wrong in it is a reason to send the skeleton back. Then propose it ("The skeleton in Coqo"). One approval, not two.
+- **In Coqo, with a refactor:** two approvals, in order. The refactor first, in the chat as above: it changes structure and no behavior, and the developer approves its steps and its reason. Then, once the refactor is done (step 7), the feature's skeleton, proposed on the code in its new shape, where the feature will live. The skeleton approves the feature's part of the plan.
+
+### The skeleton in Coqo
+
+The skeleton is the design: where the pieces of the feature go and in what order things happen, shown in the code where it will live. The developer reads it there, edits it, answers its decisions and approves it, and the build fills it in. `plan.md` keeps what a skeleton can't show: why this shape, the refactor, the test commands, the decisions with the alternatives that lost, the risks. It names the skeleton by its id.
+
+Propose it the way Coqo's built-in `coqo-skeleton` skill says (`/coqo:skeleton`): read that skill and follow it, also on when a skeleton doesn't fit. This skill doesn't restate its rules. If it isn't there, follow `propose_skeleton`'s description and its schema resource. Two of its rules carry the most weight here:
+
+- **Approve means understanding.** The review takes the time it takes. Never present it as a formality, never suggest approving to move on, and never approve it, or answer its decisions, for the developer. A skeleton too large to review well is a reason to split the work; say so instead of proposing it anyway.
+- **Real decisions only.** `decisions` are choices that are the developer's: the open questions of this plan that the spec doesn't answer, each on the elements it is about. Zero is a fine number. Never a question the spec or the code already answers, and never "is this OK?".
+
+What this plugin adds:
+
+- **Where.** Propose it from a chat in the work's worktree ("Move to the worktree's workspace" in `implement`), since Coqo writes the approved stubs into the proposing session's working tree. Check with `editor_context` that the workspace root is the worktree. If it is the developer's checkout, don't propose: say why, and follow the developer's choice between moving and the fallback (the plan approved in the chat). If the worktree doesn't exist yet, because this skill runs on its own, create it the way `implement` describes ("Work in a worktree") and offer the move, with the prompt that runs this skill there.
+- **What it refers to.** `criteria_refs` are the spec's criterion ids, as registered with `set_acceptance_criteria`. The `summary` says, in a few sentences, what the feature does, the recommendation from the plan, and the path of `plan.md`. Names come from the spec's Language section and the plan's Names.
+- **Status.** "Designing the skeleton" while you explore and write it; while it waits for the review, the session is waiting for the developer and Coqo shows it.
+
+When the review ends:
+
+- **Approved.** Coqo has written the approved stubs, with the developer's edits, into the worktree. Read them as written: the developer's edits are the contract. Write the skeleton's id, revision, state and the answers to its decisions under **Skeleton** in `plan.md`, and put each answer under Decisions where it is one. Bring the Names and the Feature steps in line with the approved stubs. If an edit changes more than a name (a step that no longer holds, a new element), that is a change to the plan: say what changed and ask. Then set the plan's status line to approved. The stubs stay uncommitted until the first feature step commits them.
+- **Sent back.** The developer's comments and edits come back as the result. Each one goes into `findings.md` as a developer correction. Change `plan.md` where they touch it, and propose the next revision with the same id. Don't argue a comment away in the next revision; if you think one is wrong, ask about it in the chat first.
+- **Abandoned, or the wait ran out.** Abandoned: stop and ask what the developer wants. A wait that ran out leaves the skeleton under review: wait again with `await_skeleton`, and don't propose it again.
+
+A change to the shape later, during the refactor or the build, is a new revision proposed the same way, never code that drifts from what was approved.
 
 ## 6. Record the decisions
 
@@ -153,6 +185,8 @@ When a subagent comes back:
 
 Tick the steps off in `plan.md` and send out the next ones.
 
+In Coqo, once the last refactor step is checked, propose the feature's skeleton ("The skeleton in Coqo") on the code as it is now.
+
 ## 8. Hand off
 
 Report:
@@ -162,6 +196,7 @@ Report:
 - Test results before and after.
 - Every mechanical test edit made.
 - The feature steps, updated in `plan.md` if the refactor changed anything about them. A changed plan needs approval again.
+- In Coqo, the approved skeleton: its id and revision, and what the developer changed in the review.
 - Debt noticed outside the feature's path.
 
-An approved plan with its refactor done is a point where the files hold everything. When this skill runs on its own, say that this is a good time to clear the context, and give the prompt that continues the work with `implement`. That skill owns the rule ("Clear the context"), and says it itself when this skill runs as its second phase.
+An approved plan with its refactor done is a point where the files hold everything, except right after a skeleton's approval, while its stubs are uncommitted: then the first feature step comes first. When this skill runs on its own, say that this is a good time to clear the context, and give the prompt that continues the work with `implement`. That skill owns the rule ("Clear the context"), and says it itself when this skill runs as its second phase.

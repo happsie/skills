@@ -22,7 +22,7 @@ One entry per finding:
 ```markdown
 ## <YYYY-MM-DD> <one line that says what was wrong>
 
-- **Source:** spec check | code review | question during the build | developer correction | review comment | failing check
+- **Source:** spec check | code review | question during the build | developer correction | skeleton review | review comment | Coqo review thread | failing check
 - **Found:** <what it was, with `file:line` or the output>
 - **Outcome:** fixed in <commit> | accepted as is | spec changed | plan changed | answered | declined, <reason>
 ```
@@ -31,7 +31,8 @@ Who writes to it:
 
 - `deliver`: every finding from the spec check and the code review, in every round.
 - `implement` and `quick-fix`: every question that stopped the work, with the answer, and every time the developer corrects something that was built or proposed.
-- `revise`: every review comment and every failing check.
+- `strategic-design`: in Coqo, every comment and edit a skeleton came back with when it was sent back.
+- `revise`: every review comment, every Coqo review thread and every failing check.
 
 Appending needs no permission, and the file is not committed. Entries are written when the thing happens, in plain words, and are not tidied afterwards. This skill adds a section of its own at the end (step 5) and changes nothing else in the file.
 
@@ -48,7 +49,9 @@ For each piece of work, read:
 
 If there is no log, the work was not built with these skills or the log was lost. Work from the pull request and from what the developer tells you, and say that this is the basis.
 
-Ask the developer what they would add. What annoyed them is often not in any file.
+Ask the developer what they would add. What annoyed them is often not in any file. A skeleton they sent back, or a walkthrough step they marked as a question in Coqo, is a finding too if it isn't in the log.
+
+This skill works the same in Coqo and outside it: the lessons are text for files, so they are proposed and approved in the chat. In Coqo, set the status ("Retro: reading the findings", "Retro: lessons waiting for your approval", `blocked`) as you go.
 
 ## 2. Find what would have caught it
 
