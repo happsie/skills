@@ -99,7 +99,7 @@ A new context knows nothing about the work. The prompt says where to look, and t
    |---|---|
    | No `spec.md`, or its status is draft | Phase 1. `refine` continues from the draft. |
    | The spec is approved. No `plan.md`, or its status is draft | Phase 2. `strategic-design` continues from the draft. In Coqo, first check where this chat is ("Move to the worktree's workspace"). |
-   | `plan.md` names a skeleton that is not approved, or the plan waits for one after its refactor | Phase 2, at `strategic-design`'s "The skeleton in Coqo". A proposal still under review is waited for with `await_skeleton`, not proposed again. |
+   | In Coqo: `plan.md` names a skeleton that is not approved, or every refactor step is ticked and the feature's skeleton hasn't been proposed | Phase 2, at `strategic-design`'s "The skeleton in Coqo". A proposal still under review is waited for with `await_skeleton`, not proposed again. |
    | The plan is approved. A decision has no ADR yet, or a refactor step is not ticked | Phase 2, at step 6 or 7 of `strategic-design`, with the first thing that is open. |
    | The refactor is done. `plan.md` has no Scenarios | Phase 3, from 3.1. |
    | The scenarios are there. A feature step is not ticked | 3.4, at the first step that is not ticked. |
