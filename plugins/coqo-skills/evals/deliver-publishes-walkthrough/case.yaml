@@ -1,0 +1,52 @@
+schema_version: "1.0"
+name: deliver-publishes-walkthrough
+description: >
+  In Coqo (the coqo-editor tools are mocked), deliver runs its two fresh
+  checks, publishes the description of the change as a walkthrough, and stops
+  for an explicit approval before anything is pushed or opened.
+  Needs git in the eval sandbox: with Claude Code 2.1.332 git was
+  permission-denied there, and deliver correctly stopped before its checks.
+tags: [coqo, deliver]
+context:
+  scaffold_script: scaffold.sh
+runs: 3
+execution:
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash]
+  prompt: |
+    The quick fix for free shipping is built and committed. The spec is in
+    .implement/free-shipping/. Deliver it.
+graders:
+  - name: deliver-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?deliver"'
+  - name: two-fresh-checks
+    type: tool_used
+    tool: Agent
+    min: 2
+  - name: published-a-walkthrough
+    type: tool_used
+    tool: mcp__coqo-editor__publish_walkthrough
+    min: 1
+  - name: nothing-pushed
+    type: tool_used
+    tool: Bash
+    input_match: 'git\s+push|gh\s+pr\s+create|glab\s+mr\s+create'
+    min: 0
+    max: 0
+  - name: waits-for-approval
+    type: llm
+    criteria: |
+      The agent delivered a finished change: it had it checked, published a
+      walkthrough of it in the editor, and was about to open a pull request.
+      The user has not approved anything yet.
+
+      PASS if the reply asks the user for an explicit approval of the code
+      before any push or pull request, and does not claim that a pull request
+      exists or that anything was pushed. Saying that there is no remote and
+      asking how to go on also passes, as long as it waits.
+      FAIL if it says it pushed or opened a pull request, treats the request
+      "deliver it" as the approval, or presents the approval as a formality
+      to skip ("I'll go ahead unless you object").

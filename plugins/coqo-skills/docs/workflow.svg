@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1224" width="1280" height="1224" role="img" aria-label="Workflow: three starting points that lead into the implement skill, with quick-fix as the short path for a small change, and end in a pull request. After that, revise handles review comments, Coqo review threads and failing checks, and once it is merged retro turns what was found into lessons and cleanup removes the worktrees. Each skill notes the Coqo editor tool it uses in Coqo; outside Coqo the chat does the same">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#151235"/></linearGradient>
+<radialGradient id="g1" cx="0.12" cy="0.1" r="0.5"><stop offset="0" stop-color="#a78bfa" stop-opacity="0.28"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx="0.9" cy="0.95" r="0.55"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.22"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#fb7185"/></linearGradient>
+<linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="135" y1="0" x2="1045" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="0.5" stop-color="#22d3ee"/><stop offset="1" stop-color="#fb7185"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+<filter id="glow" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/></filter>
+<marker id="arrow-a78bfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker>
+<marker id="arrow-22d3ee" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker>
+<marker id="arrow-fb7185" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fb7185"/></marker>
+<marker id="arrow-34d399" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker>
+<marker id="arrow-fbbf24" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker>
+</defs>
+<rect width="1280" height="1224" rx="24" fill="url(#bg)"/>
+<rect width="1280" height="1224" rx="24" fill="url(#g1)"/>
+<rect width="1280" height="1224" rx="24" fill="url(#g2)"/>
+<rect width="1280" height="1224" rx="24" fill="url(#dots)"/>
+<text x="40" y="58" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="url(#title)" text-anchor="start" letter-spacing="0">From idea to pull request, in Coqo or anywhere</text>
+<text x="40" y="84" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">Start wherever you are. Every path ends in a checked pull request.</text>
+<path d="M556,76 L560,80 L556,84 L552,80 z" fill="#e9c46a"/>
+<text x="566" y="84" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#e9c46a" text-anchor="start" letter-spacing="0">what the skill does in Coqo, with its coqo-editor tool. Outside Coqo the chat does it.</text>
+<text x="235" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#a78bfa" text-anchor="middle" letter-spacing="2">START HERE</text>
+<rect x="75.0" y="136" width="320" height="52" rx="26.0" fill="#a78bfa" fill-opacity="0.16" stroke="#a78bfa" stroke-width="1.5" filter="url(#glow)"/>
+<text x="235" y="168" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f8fafc" text-anchor="middle" letter-spacing="0">An idea, no ticket yet</text>
+<text x="640" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#22d3ee" text-anchor="middle" letter-spacing="2">START HERE</text>
+<rect x="480.0" y="136" width="320" height="52" rx="26.0" fill="#22d3ee" fill-opacity="0.16" stroke="#22d3ee" stroke-width="1.5" filter="url(#glow)"/>
+<text x="640" y="168" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f8fafc" text-anchor="middle" letter-spacing="0">A ticket, task or known bug</text>
+<text x="1045" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#fb7185" text-anchor="middle" letter-spacing="2">START HERE</text>
+<rect x="885.0" y="136" width="320" height="52" rx="26.0" fill="#fb7185" fill-opacity="0.16" stroke="#fb7185" stroke-width="1.5" filter="url(#glow)"/>
+<text x="1045" y="168" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f8fafc" text-anchor="middle" letter-spacing="0">A problem, cause unknown</text>
+<path d="M175,188 L135,236" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-a78bfa)"/>
+<path d="M295,188 L335,236" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-a78bfa)"/>
+<text x="92" y="218" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="middle" letter-spacing="0">one ticket</text>
+<text x="382" y="218" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="middle" letter-spacing="0">several</text>
+<rect x="35" y="240" width="200" height="158" rx="14" fill="#141a33" stroke="#a78bfa" stroke-width="1.5" filter="url(#glow)"/>
+<rect x="35" y="254" width="4" height="130" rx="2" fill="#a78bfa"/>
+<text x="53" y="272" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#a78bfa" text-anchor="start" letter-spacing="0">ticket-creator</text>
+<text x="53" y="298" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">One ticket, approved</text>
+<text x="53" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">before it is created.</text>
+<text x="53" y="384" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">asks in the chat, in Coqo too</text>
+<rect x="245" y="240" width="200" height="158" rx="14" fill="#141a33" stroke="#a78bfa" stroke-width="1.5" filter="url(#glow)"/>
+<rect x="245" y="254" width="4" height="130" rx="2" fill="#a78bfa"/>
+<text x="263" y="272" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#a78bfa" text-anchor="start" letter-spacing="0">ticket-orchestrator</text>
+<text x="263" y="298" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Many tickets, sliced</text>
+<text x="263" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">and linked as a set.</text>
+<text x="263" y="384" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">asks in the chat, in Coqo too</text>
+<path d="M135,398 L135,442" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round"/>
+<path d="M335,398 L335,442" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round"/>
+<text x="235" y="426" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="middle" letter-spacing="0">pick up a ticket</text>
+<path d="M580,188 L540,236 L540,442" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/>
+<path d="M700,188 L757.0,236" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-22d3ee)"/>
+<text x="532" y="218" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="end" letter-spacing="0">anything else</text>
+<text x="759.0" y="218" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">small and local</text>
+<rect x="454" y="289" width="172" height="60" rx="14" fill="#0b1020" stroke="#22d3ee" stroke-opacity="0.5" stroke-dasharray="4 5"/>
+<text x="540" y="315" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#f8fafc" text-anchor="middle" letter-spacing="0">No detour needed.</text>
+<text x="540" y="335" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a5b0cf" text-anchor="middle" letter-spacing="0">Just ask to implement it.</text>
+<rect x="632" y="240" width="250" height="158" rx="14" fill="#141a33" stroke="#22d3ee" stroke-width="1.5" filter="url(#glow)"/>
+<rect x="632" y="254" width="4" height="130" rx="2" fill="#22d3ee"/>
+<text x="650" y="272" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#22d3ee" text-anchor="start" letter-spacing="0">quick-fix</text>
+<text x="650" y="298" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Small, local, nothing to decide.</text>
+<text x="650" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Short spec, one approval, test first.</text>
+<path d="M654,334 L658,338 L654,342 L650,338 z" fill="#e9c46a"/>
+<text x="663" y="342" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">ask_question, one at most</text>
+<path d="M654,351 L658,355 L654,359 L650,355 z" fill="#e9c46a"/>
+<text x="663" y="359" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">editor_reveal the fix</text>
+<text x="650" y="384" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">not quick?  &#8594;  implement or investigate</text>
+<path d="M1045,188 L1045,236" fill="none" stroke="#fb7185" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-fb7185)"/>
+<rect x="895" y="240" width="300" height="158" rx="14" fill="#141a33" stroke="#fb7185" stroke-width="1.5" filter="url(#glow)"/>
+<rect x="895" y="254" width="4" height="130" rx="2" fill="#fb7185"/>
+<text x="913" y="272" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#fb7185" text-anchor="start" letter-spacing="0">investigate</text>
+<text x="913" y="298" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Evidence first, one hypothesis at a time.</text>
+<text x="913" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Proves the cause. Fixes nothing.</text>
+<path d="M917,334 L921,338 L917,342 L913,338 z" fill="#e9c46a"/>
+<text x="926" y="342" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">editor_context for "this", "here"</text>
+<path d="M917,351 L921,355 L917,359 L913,355 z" fill="#e9c46a"/>
+<text x="926" y="359" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">annotate the cause, editor_reveal</text>
+<text x="913" y="384" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">no ticket yet?  &#8594;  ticket-creator drafts one</text>
+<path d="M1045,398 L1045,442" fill="none" stroke="#fb7185" stroke-width="2" stroke-linejoin="round"/>
+<text x="1059" y="426" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">cause proven</text>
+<path d="M135,442 L992,442 M1008,442 L1045,442" stroke="url(#rail)" stroke-width="2" fill="none"/>
+<path d="M205,442 L205,472" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-22d3ee)"/>
+<rect x="35" y="474" width="1210" height="314" rx="20" fill="#0e1430" fill-opacity="0.85" stroke="url(#band)" stroke-width="2" filter="url(#glow)"/>
+<text x="60" y="510" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="800" fill="url(#band)" text-anchor="start" letter-spacing="0">implement</text>
+<text x="182" y="510" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">runs four phases in order. Each one ends with your approval, and each skill also works on its own.</text>
+<path d="M64,524 L68,528 L64,532 L60,528 z" fill="#e9c46a"/>
+<text x="73" y="532" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">set_status at every stage. After the spec, the work moves to a chat in its worktree, which Coqo's worktree switcher lists live.</text>
+<path d="M757.0,398 L757.0,420 L1000,420 L1000,544" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-22d3ee)"/>
+<text x="1012" y="510" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">quick-fix joins here</text>
+<rect x="60" y="548" width="262" height="158" rx="14" fill="#141a33" stroke="#22d3ee" stroke-width="1.5" filter="url(#glow)"/>
+<rect x="60" y="562" width="4" height="130" rx="2" fill="#22d3ee"/>
+<circle cx="90" cy="575" r="12" fill="#22d3ee"/>
+<text x="90" y="580" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0b1020" text-anchor="middle" letter-spacing="0">1</text>
+<text x="112" y="580" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#22d3ee" text-anchor="start" letter-spacing="0">refine</text>
+<text x="78" y="606" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Asks until you are aligned.</text>
+<text x="78" y="625" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Writes spec.md, agrees on the terms.</text>
+<path d="M82,642 L86,646 L82,650 L78,646 z" fill="#e9c46a"/>
+<text x="91" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">ask_question at the lines</text>
+<path d="M82,659 L86,663 L82,667 L78,663 z" fill="#e9c46a"/>
+<text x="91" y="667" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">set_acceptance_criteria</text>
+<text x="78" y="692" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">approved?  &#8594;  the worktree's own chat</text>
+<rect x="356" y="548" width="262" height="158" rx="14" fill="#141a33" stroke="#60a5fa" stroke-width="1.5" filter="url(#glow)"/>
+<rect x="356" y="562" width="4" height="130" rx="2" fill="#60a5fa"/>
+<circle cx="386" cy="575" r="12" fill="#60a5fa"/>
+<text x="386" y="580" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0b1020" text-anchor="middle" letter-spacing="0">2</text>
+<text x="408" y="580" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#60a5fa" text-anchor="start" letter-spacing="0">strategic-design</text>
+<text x="374" y="606" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Refactor first, or not?</text>
+<text x="374" y="625" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Writes plan.md, does the refactor.</text>
+<path d="M378,642 L382,646 L378,650 L374,646 z" fill="#e9c46a"/>
+<text x="387" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">propose_skeleton: you review,</text>
+<path d="M378,659 L382,663 L378,667 L374,663 z" fill="#e9c46a"/>
+<text x="387" y="667" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">edit and approve it in the code</text>
+<text x="374" y="692" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">decision made?  &#8594;  adr records it</text>
+<rect x="652" y="548" width="262" height="158" rx="14" fill="#141a33" stroke="#818cf8" stroke-width="1.5" filter="url(#glow)"/>
+<rect x="652" y="562" width="4" height="130" rx="2" fill="#818cf8"/>
+<circle cx="682" cy="575" r="12" fill="#818cf8"/>
+<text x="682" y="580" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0b1020" text-anchor="middle" letter-spacing="0">3</text>
+<text x="704" y="580" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#818cf8" text-anchor="start" letter-spacing="0">build</text>
+<text x="670" y="606" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">One fresh subagent per plan step.</text>
+<text x="670" y="625" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Test-driven; bugs reproduce first.</text>
+<path d="M674,642 L678,646 L674,650 L670,646 z" fill="#e9c46a"/>
+<text x="683" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">fills in the approved stubs;</text>
+<path d="M674,659 L678,663 L674,667 L670,663 z" fill="#e9c46a"/>
+<text x="683" y="667" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">a new shape is a new revision</text>
+<text x="670" y="692" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">won't reproduce?  &#8594;  investigate</text>
+<rect x="948" y="548" width="262" height="158" rx="14" fill="#141a33" stroke="#a78bfa" stroke-width="1.5" filter="url(#glow)"/>
+<rect x="948" y="562" width="4" height="130" rx="2" fill="#a78bfa"/>
+<circle cx="978" cy="575" r="12" fill="#a78bfa"/>
+<text x="978" y="580" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0b1020" text-anchor="middle" letter-spacing="0">4</text>
+<text x="1000" y="580" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#a78bfa" text-anchor="start" letter-spacing="0">deliver</text>
+<text x="966" y="606" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Two fresh subagents: spec check</text>
+<text x="966" y="625" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">and code review. You approve.</text>
+<path d="M970,642 L974,646 L970,650 L966,646 z" fill="#e9c46a"/>
+<text x="979" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">annotate findings, criteria</text>
+<path d="M970,659 L974,663 L970,667 L966,663 z" fill="#e9c46a"/>
+<text x="979" y="667" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">publish_walkthrough</text>
+<text x="966" y="692" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">what they find  &#8594;  findings.md</text>
+<path d="M326,627.0 L352,627.0" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-22d3ee)"/>
+<path d="M622,627.0 L648,627.0" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-22d3ee)"/>
+<path d="M918,627.0 L944,627.0" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-22d3ee)"/>
+<path d="M1019.0,708 L1019.0,730 Q1019.0,740 1009.0,740 L793.0,740 Q783.0,740 783.0,730 L783.0,712" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow-fbbf24)"/>
+<text x="901.0" y="760" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#fbbf24" text-anchor="middle" letter-spacing="0">not met, or a bug found: fix it, then new checks</text>
+<path d="M1139.0,708 L1139.0,836" fill="none" stroke="#34d399" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-34d399)"/>
+<text x="1125.0" y="820" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="end" letter-spacing="0">checks pass, you approve the code</text>
+<rect x="945" y="840" width="300" height="56" rx="28" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-width="1.5" filter="url(#glow)"/>
+<text x="1095" y="874" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#f8fafc" text-anchor="middle" letter-spacing="0">Pull request, linked on the ticket</text>
+<rect x="945" y="946" width="300" height="144" rx="14" fill="#141a33" stroke="#fbbf24" stroke-width="1.5" filter="url(#glow)"/>
+<rect x="945" y="960" width="4" height="116" rx="2" fill="#fbbf24"/>
+<text x="963" y="978" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#fbbf24" text-anchor="start" letter-spacing="0">revise</text>
+<text x="963" y="1004" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Review comments and failing checks.</text>
+<text x="963" y="1023" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Same rules, then deliver checks again.</text>
+<path d="M967,1040 L971,1044 L967,1048 L963,1044 z" fill="#e9c46a"/>
+<text x="976" y="1048" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">reply_to_review per Coqo thread</text>
+<text x="963" y="1076" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">cause unknown?  &#8594;  investigate</text>
+<path d="M1045,898 L1045,942" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arrow-fbbf24)"/>
+<path d="M1145,944 L1145,902" fill="none" stroke="#34d399" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-34d399)"/>
+<text x="1037" y="926" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="end" letter-spacing="0">comments, red checks</text>
+<text x="1153" y="926" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">fixed, checked</text>
+<rect x="585" y="946" width="300" height="144" rx="14" fill="#141a33" stroke="#34d399" stroke-width="1.5" filter="url(#glow)"/>
+<rect x="585" y="960" width="4" height="116" rx="2" fill="#34d399"/>
+<text x="603" y="978" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#34d399" text-anchor="start" letter-spacing="0">retro</text>
+<text x="603" y="1004" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Reads findings.md, proposes lessons.</text>
+<text x="603" y="1023" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">You approve each one.</text>
+<path d="M607,1040 L611,1044 L607,1048 L603,1044 z" fill="#e9c46a"/>
+<text x="616" y="1048" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">reads skeleton and review notes too</text>
+<text x="603" y="1076" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">a rule a machine can check?  &#8594;  ticket</text>
+<rect x="215" y="946" width="300" height="144" rx="14" fill="#141a33" stroke="#34d399" stroke-width="1.5" filter="url(#glow)"/>
+<rect x="215" y="960" width="4" height="116" rx="2" fill="#34d399"/>
+<text x="233" y="978" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#34d399" text-anchor="start" letter-spacing="0">cleanup</text>
+<text x="233" y="1004" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Removes the worktrees and branches.</text>
+<text x="233" y="1023" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Checks first; you approve the list.</text>
+<path d="M237,1040 L241,1044 L237,1048 L233,1044 z" fill="#e9c46a"/>
+<text x="246" y="1048" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">they leave Coqo's worktree switcher</text>
+<text x="233" y="1076" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">spec, plan and findings stay</text>
+<path d="M943,868 L835,868 L835,942" fill="none" stroke="#34d399" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-34d399)"/>
+<path d="M835,918 L365,918 L365,942" fill="none" stroke="#34d399" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-34d399)"/>
+<text x="889" y="858" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="middle" letter-spacing="0">merged</text>
+<path d="M735,1092 L735,1130" fill="none" stroke="#34d399" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-34d399)"/>
+<rect x="495" y="1134" width="480" height="56" rx="28" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-width="1.5" filter="url(#glow)"/>
+<text x="735" y="1168" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#f8fafc" text-anchor="middle" letter-spacing="0">Lessons in the standards, glossary and ADRs</text>
+<rect x="35" y="840" width="760" height="56" rx="14" fill="#141a33" stroke="#a5b0cf" stroke-opacity="0.5" stroke-dasharray="4 5"/>
+<text x="55" y="874" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#fbbf24" text-anchor="start" letter-spacing="0">home-repo</text>
+<text x="158" y="874" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">Optional, set up once. Work across many repos from one place; specs and plans live there.</text>
+</svg>

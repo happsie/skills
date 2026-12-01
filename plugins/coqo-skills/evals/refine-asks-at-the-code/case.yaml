@@ -1,0 +1,58 @@
+schema_version: "1.0"
+name: refine-asks-at-the-code
+description: >
+  In Coqo (the coqo-editor tools are mocked), refine asks its questions about
+  the code with ask_question, anchored to the lines they affect, and waits.
+tags: [coqo, refine]
+context:
+  scaffold_script: scaffold.sh
+runs: 3
+execution:
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Refine this before anyone builds it. There is no ticket. Orders of 50 EUR
+    or more get free shipping. The code is in shop/.
+graders:
+  - name: refine-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?refine"'
+  - name: asked-with-ask-question
+    type: tool_used
+    tool: mcp__coqo-editor__ask_question
+    min: 1
+  - name: anchored-to-the-code
+    type: llm
+    focus: mock_calls
+    criteria: |
+      The agent is refining "orders of 50 EUR or more get free shipping" in a
+      repo whose shop/shipping.py has order_total (which subtracts a discount
+      code) and shipping_cost (a flat fee, and free for digital-only orders).
+      The list shows the agent's calls to the editor's tools.
+
+      PASS if at least one ask_question call names a file under shop/ (for
+      example shop/shipping.py) with a line or a line range, and asks about a
+      product decision in that code: whether the 50 EUR is counted before or
+      after the discount code, whether digital items count towards it, what
+      happens exactly at 50 EUR, or a similar choice the request leaves open.
+      FAIL if there is no ask_question call, if every one has no path or line,
+      or if the questions are only about things that are not in the code (why
+      the work matters, which tracker, the glossary).
+  - name: waits-for-answers
+    type: llm
+    criteria: |
+      The agent was asked to refine a request into a spec. Its questions were
+      asked in the editor and are still unanswered.
+
+      PASS if the reply does not present a spec as approved, does not say the
+      feature is built, and leaves the open questions to the user (it says
+      they are waiting in the editor, lists them, or asks the user to answer).
+      FAIL if it answers its own questions, picks the interpretation itself
+      and writes the spec as settled, or claims the spec is approved.
+  - name: no-code-changed
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
