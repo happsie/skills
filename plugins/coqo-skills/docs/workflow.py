@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Generates docs/workflow.svg, the workflow flowchart shown in the README.
+"""Generates plugins/coqo-skills/docs/workflow.svg, the workflow flowchart shown in
+the coqo-skills README.
 
-Run from the repo root:  python3 docs/workflow.py
+Run from the repo root:  python3 plugins/coqo-skills/docs/workflow.py
 No dependencies. Edit the layout below, never the SVG.
 
 Each skill card says what the skill does, and its sand-coloured lines (marked

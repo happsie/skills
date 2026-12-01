@@ -11,6 +11,11 @@
       "name": "happsie",
       "source": "./plugins/happsie",
       "description": "General purpose skills"
+    },
+    {
+      "name": "coqo-skills",
+      "source": "./plugins/coqo-skills",
+      "description": "Refine, design, build, deliver, revise, retro and cleanup: in Coqo through its editor tools, elsewhere through the chat. Replaces happsie; install one or the other."
     }
   ]
 }

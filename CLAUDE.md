@@ -1,12 +1,13 @@
 # skills
 
-A Claude Code plugin marketplace. The `happsie` plugin holds general purpose skills that take work from idea to pull request.
+A Claude Code plugin marketplace. The `happsie` plugin holds general purpose skills that take work from idea to pull request. The `coqo-skills` plugin is a port of it that works through Coqo's editor tools where they are there; it has its own rules, README and workflow chart in `plugins/coqo-skills/` (read `plugins/coqo-skills/CLAUDE.md` before changing it). The rules below are for `happsie` unless they say otherwise.
 
 ## Layout
 
 - `.claude-plugin/marketplace.json`: the marketplace, lists every plugin.
 - `plugins/happsie/.claude-plugin/plugin.json`: plugin name and version.
 - `plugins/happsie/skills/<name>/SKILL.md`: one skill per folder, with extra files in `assets/` when needed.
+- `plugins/coqo-skills/`: the `coqo-skills` plugin, with its own `CLAUDE.md`, `README.md`, `LICENSE` and `docs/workflow.py`.
 - `plugins/happsie/evals/<case>/`: one eval case per folder, with `prompt.md` and `graders/*.md`. Results land in `evals/results/`, which is ignored.
 - `docs/workflow.py`: generates the workflow flowchart. `docs/workflow.svg` is its output and is shown in the README.
 

@@ -1,18 +1,18 @@
 # coqo-skills
 
-A Claude Code plugin marketplace. The `coqo-skills` plugin holds general purpose skills that take work from idea to pull request, worked through [Coqo](https://github.com/happsie/coqo) where Coqo does a part better, and through the chat everywhere else. It is a port of the `happsie` skills library (happsie/skills) and replaces it: a user installs one or the other.
+The `coqo-skills` plugin, one of the two plugins in the happsie/skills marketplace, holds general purpose skills that take work from idea to pull request, worked through [Coqo](https://github.com/happsie/coqo) where Coqo does a part better, and through the chat everywhere else. It is a port of the `happsie` plugin next to it (`plugins/happsie/`) and replaces it: a user installs one or the other. The repo's own `CLAUDE.md` covers the marketplace and the `happsie` plugin; this file covers `coqo-skills`. Paths below are from the repo root, where the commands are run.
 
 ## Layout
 
-- `.claude-plugin/marketplace.json`: the marketplace, lists every plugin.
+- `.claude-plugin/marketplace.json`: the marketplace, lists both plugins.
 - `plugins/coqo-skills/.claude-plugin/plugin.json`: plugin name and version.
 - `plugins/coqo-skills/skills/<name>/SKILL.md`: one skill per folder, with extra files in `assets/` when needed.
 - `plugins/coqo-skills/evals/<case>/`: one eval case per folder, either `prompt.md` with `graders/*.md`, or a `case.yaml` with its graders inline when the case needs a `scaffold.sh` fixture. A case that runs "in Coqo" has `mocks/coqo-editor/`, a stand-in for Coqo's MCP server. Results land in `evals/results/`, which is ignored.
-- `docs/workflow.py`: generates the workflow flowchart. `docs/workflow.svg` is its output and is shown in the README.
+- `plugins/coqo-skills/docs/workflow.py`: generates the workflow flowchart. `plugins/coqo-skills/docs/workflow.svg` is its output and is shown in this plugin's README. The repo-level `docs/workflow.py` is the `happsie` chart, not this one.
 
 ## Keep the workflow flowchart up to date
 
-The flowchart in the README must always match the skills. Update `docs/workflow.py` and regenerate the picture in the same change whenever:
+The flowchart in this plugin's README must always match the skills. Update `plugins/coqo-skills/docs/workflow.py` and regenerate the picture in the same change whenever:
 
 - a skill is added, removed or renamed
 - a skill starts or stops handing off to another skill
@@ -23,10 +23,10 @@ The flowchart in the README must always match the skills. Update `docs/workflow.
 Regenerate (plain Python, no dependencies):
 
 ```
-python3 docs/workflow.py
+python3 plugins/coqo-skills/docs/workflow.py
 ```
 
-Never edit `docs/workflow.svg` by hand. Look at the rendered picture before finishing (`rsvg-convert docs/workflow.svg -o /tmp/workflow.png`, or `cairosvg`) and check that no text overlaps or runs outside its box; positions are set by hand in the script. Keep the three starting points: an idea with no ticket, a ticket or task that goes straight to `implement` (or to `quick-fix` when the change is small), and a problem with an unknown cause. Keep the three steps after the pull request as well: `revise` for review comments, Coqo review threads and failing checks, and `retro` and `cleanup` once it is merged. Don't replace it with Mermaid.
+Never edit `plugins/coqo-skills/docs/workflow.svg` by hand. Look at the rendered picture before finishing (`rsvg-convert plugins/coqo-skills/docs/workflow.svg -o /tmp/workflow.png`, or `cairosvg`) and check that no text overlaps or runs outside its box; positions are set by hand in the script. Keep the three starting points: an idea with no ticket, a ticket or task that goes straight to `implement` (or to `quick-fix` when the change is small), and a problem with an unknown cause. Keep the three steps after the pull request as well: `revise` for review comments, Coqo review threads and failing checks, and `retro` and `cleanup` once it is merged. Don't replace it with Mermaid.
 
 ## Coqo and the fallback
 
@@ -71,4 +71,4 @@ Never edit `docs/workflow.svg` by hand. Look at the rendered picture before fini
 
   Each case runs three times by default; `--runs 1` and `--case <name>` keep a check cheap. The runs have no tracker and no real Coqo (the coqo-editor server is a stand-in whose questions stay unanswered), so the evals check routing, the template, which tool a question goes through, and that the reply stops for approval. A failure worth fixing in a skill gets a case here.
 - Bump `version` in `plugins/coqo-skills/.claude-plugin/plugin.json` when a skill is added or its behavior changes. Installed plugins only update when the version changes.
-- Update the README if install steps, layout, the workflow or the tools a skill uses changed.
+- Update this plugin's README (`plugins/coqo-skills/README.md`) if install steps, layout, the workflow or the tools a skill uses changed.

@@ -4,7 +4,7 @@
 
 They work without Coqo too. Each skill checks whether Coqo's `coqo-editor` tools are there, and when they aren't it does the same step in the chat: questions in the chat or with Claude Code's question tool, a plan you approve in the chat, a written description of the change. So this library is a full replacement for the [happsie skills](https://github.com/happsie/skills) it was ported from, on any machine.
 
-This repo is a Claude Code **plugin marketplace**. Coqo never installs anything into your Claude Code configuration: you add it yourself.
+It is a plugin in the [happsie/skills](https://github.com/happsie/skills) Claude Code **plugin marketplace**, next to `happsie`. Coqo never installs anything into your Claude Code configuration: you add it yourself.
 
 ## Install
 
@@ -17,11 +17,13 @@ Install **one** of the two libraries, this one or `happsie`, not both. They have
 Then, in Claude Code:
 
 ```
-/plugin marketplace add happsie/coqo-skills
-/plugin install coqo-skills@coqo-skills
+/plugin marketplace add happsie/skills
+/plugin install coqo-skills@happsie-skills
 ```
 
-The skills show up in every Claude Code session, Coqo's chats included (Coqo's Claude sessions load your own plugins). Update later with `/plugin marketplace update coqo-skills`.
+The skills show up in every Claude Code session, Coqo's chats included (Coqo's Claude sessions load your own plugins). Update later with `/plugin marketplace update happsie-skills`.
+
+If you installed it from the old `happsie/coqo-skills` marketplace, remove that first with `/plugin uninstall coqo-skills@coqo-skills` and `/plugin marketplace remove coqo-skills`.
 
 ## Workflow
 
@@ -63,20 +65,22 @@ The schemas are MCP resources, for example `coqo://schemas/walkthrough.json`. Wi
 
 ## Coqo's built-in skills
 
-Coqo ships its own skills with the editor: `coqo-walkthrough` (`/coqo:walkthrough`) and, from Coqo 0.1.2, `coqo-skeleton` (`/coqo:skeleton`). They are versioned with Coqo's tools and live in the [coqo repo](https://github.com/happsie/coqo/tree/main/integrations/claude-code/coqo-plugin), not here. `deliver` and `strategic-design` follow them by name instead of repeating their rules. Don't reuse their names for a skill in this repo: nothing starting with `coqo-walkthrough` or `coqo-skeleton`.
+Coqo ships its own skills with the editor: `coqo-walkthrough` (`/coqo:walkthrough`) and, from Coqo 0.1.2, `coqo-skeleton` (`/coqo:skeleton`). They are versioned with Coqo's tools and live in the [coqo repo](https://github.com/happsie/coqo/tree/main/integrations/claude-code/coqo-plugin), not here. `deliver` and `strategic-design` follow them by name instead of repeating their rules. Don't reuse their names for a skill in this plugin: nothing starting with `coqo-walkthrough` or `coqo-skeleton`.
 
 ## Add a skill
 
-Skills live in `plugins/coqo-skills/skills/`. Create `plugins/coqo-skills/skills/<name>/SKILL.md` with `name` and `description` frontmatter. It shows up as `coqo-skills:<name>`. Say what it does in Coqo and what it does without Coqo (`implement`'s "Working in Coqo" has the rules), add it to `docs/workflow.py` and regenerate the flowchart, and bump `version` in `plugins/coqo-skills/.claude-plugin/plugin.json` (see `CLAUDE.md`).
+Skills live in `plugins/coqo-skills/skills/`. Create `plugins/coqo-skills/skills/<name>/SKILL.md` with `name` and `description` frontmatter. It shows up as `coqo-skills:<name>`. Say what it does in Coqo and what it does without Coqo (`implement`'s "Working in Coqo" has the rules), add it to `plugins/coqo-skills/docs/workflow.py` and regenerate the flowchart, and bump `version` in `plugins/coqo-skills/.claude-plugin/plugin.json` (see this plugin's `CLAUDE.md`).
 
 ## Develop locally
+
+From the repo root:
 
 ```
 claude plugin validate .
 /plugin marketplace add /path/to/this/repo
 ```
 
-The evals are in `plugins/coqo-skills/evals/`; `CLAUDE.md` says how to run them. The cases that run "in Coqo" use a stand-in for the `coqo-editor` server, so they need no Coqo.
+The evals are in `plugins/coqo-skills/evals/`; this plugin's `CLAUDE.md` says how to run them. The cases that run "in Coqo" use a stand-in for the `coqo-editor` server, so they need no Coqo.
 
 ## Licence
 
