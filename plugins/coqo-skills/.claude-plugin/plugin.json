@@ -1,6 +1,6 @@
 {
   "name": "coqo-skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Skills that take work from idea to a checked pull request: refine, design, build test-first, deliver, revise, retro. Through Coqo's editor tools in Coqo (anchored questions, skeletons, walkthroughs, notes), through the chat everywhere else.",
   "author": { "name": "happsie" },
   "homepage": "https://github.com/happsie/skills/tree/main/plugins/coqo-skills",

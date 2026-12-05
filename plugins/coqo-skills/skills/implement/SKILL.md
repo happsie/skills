@@ -68,7 +68,7 @@ When to recommend it:
 - **At the points where the files hold everything.** The spec is approved and `refine` has finished with the glossary and the ticket; in Coqo this is where the work moves to the worktree's own chat ("Move to the worktree's workspace"). The plan is approved, its decisions are recorded and the refactor is done. The build is verified (3.5). The pull request is open. Say it in a line or two when you report that point, then go on with the next phase unless the developer takes it. The next phase starts from the files either way.
 - **When the context shows that it is full.** The host has compacted or summarized the conversation. Several feature steps, or more than one round of checks, have gone through this thread since it was last cleared. You had to open the spec or the plan again to recall what it says. The developer points out something you forgot, or a rule you stopped following. Then finish what is in flight, stop at the next safe point, and recommend it before starting anything new. Wait for the answer. An agent with a full context is the one that drops the rules, so carrying on is the developer's call and not yours.
 
-A safe point is one where nothing lives only in the conversation: no subagent has a step half done, no question is waiting for an answer (in the chat or anchored in Coqo), no file or skeleton is waiting for approval, and the worktree has no uncommitted changes. The approved stubs of a skeleton are uncommitted until the first feature step commits them, so the gap between the skeleton's approval and that commit is not a safe point. Never recommend a clear in the middle of one of those. Get the answer or finish the step first.
+A safe point is one where nothing lives only in the conversation: no subagent has a step half done, no question is waiting for an answer (in the chat or anchored in Coqo), no file or skeleton is waiting for approval, and the worktree has no uncommitted changes. An approved skeleton, once Coqo has written it, is uncommitted until the first feature step commits it, so the gap between the skeleton's approval and that commit is not a safe point. Never recommend a clear in the middle of one of those. Get the answer or finish the step first.
 
 Before you recommend it, make the files carry what you know. The status lines are right, the finished steps are ticked off, the worktree paths, the scenarios that got their go-ahead and the notes from finished steps are in `plan.md`, and `findings.md` has every question and correction so far. If the next session needs something that has no place in those files, this is not a safe point yet.
 
@@ -99,7 +99,7 @@ A new context knows nothing about the work. The prompt says where to look, and t
    |---|---|
    | No `spec.md`, or its status is draft | Phase 1. `refine` continues from the draft. |
    | The spec is approved. No `plan.md`, or its status is draft | Phase 2. `strategic-design` continues from the draft. In Coqo, first check where this chat is ("Move to the worktree's workspace"). |
-   | In Coqo: `plan.md` names a skeleton that is not approved, or every refactor step is ticked and the feature's skeleton hasn't been proposed | Phase 2, at `strategic-design`'s "The skeleton in Coqo". A proposal still under review is waited for with `await_skeleton`, not proposed again. |
+   | In Coqo: `plan.md` names a skeleton that is not approved, or every refactor step is ticked and the feature's skeleton hasn't been proposed | Phase 2, at `strategic-design`'s "The skeleton in Coqo". A proposal still under review is waited for (its outcome comes as the developer's next message), not proposed again. |
    | The plan is approved. A decision has no ADR yet, or a refactor step is not ticked | Phase 2, at step 6 or 7 of `strategic-design`, with the first thing that is open. |
    | The refactor is done. `plan.md` has no Scenarios | Phase 3, from 3.1. |
    | The scenarios are there. A feature step is not ticked | 3.4, at the first step that is not ticked. |
@@ -132,7 +132,7 @@ All code for a piece of work is written in a git worktree made for it, never in 
 There is one worktree per piece of work, for each repo it changes, and every step uses it. It is not one per subagent: the steps build on each other, so they all work on the same branch in the same place. If the agent tool can give a subagent a worktree of its own, don't use that.
 
 - **Where.** `worktrees/<repo_name>/` inside the work's folder, next to `spec.md` and `plan.md`. Outside a home repo `.implement/` is already kept out of git. In a home repo, add `work/*/worktrees/` to the home repo's `.git/info/exclude`.
-- **When.** Right before the first file is written on the branch: a glossary change or an ADR that lives in the repo, the refactor in `strategic-design`, or the build when there is none of those. Never before the plan is approved. In Coqo, earlier: right after the spec is approved, because the rest of the work runs in a chat in the worktree, where the skeleton is proposed and its approved stubs are written ("Move to the worktree's workspace"). Creating it writes nothing on the branch; nothing is committed there before the plan is approved, as everywhere else.
+- **When.** Right before the first file is written on the branch: a glossary change or an ADR that lives in the repo, the refactor in `strategic-design`, or the build when there is none of those. Never before the plan is approved. In Coqo, earlier: right after the spec is approved, because the rest of the work runs in a chat in the worktree, where the skeleton is proposed and, once approved, written ("Move to the worktree's workspace"). Creating it writes nothing on the branch; nothing is committed there before the plan is approved, as everywhere else.
 - **How.** Fetch, then `git worktree add` at that path with the branch name and the starting point from the plan's Git section. If the branch already exists, add the worktree for that branch instead of creating it. If the branch is checked out somewhere else, or the worktree can't be created, ask. If the work came over from `quick-fix`, its worktree is already there and `spec.md` names it: use it, and ask what to do with unfinished changes in it. In Coqo, where the worktree comes before the plan, there is no Git section yet: start from the default branch on the remote unless the spec says otherwise, name the branch after the work's key or slug (or the repo's branch convention), say both when you report the worktree, and write them into the plan's Git section later.
 - **Set it up.** A new worktree holds the tracked files and nothing else: no installed dependencies, no build output, no local files that git ignores. Run the repo's install or build step. If the tests need an untracked local file from the checkout, such as an `.env`, copy it over and tell the developer which files you copied.
 - **Check the starting point.** The spec and the plan were written from the developer's checkout, and the worktree is cut from the remote. Those can be different code. The spec names the commit it was read at: list the files the spec and the plan refer to that differ between that commit and the worktree (`git diff --name-only <that commit> HEAD -- <files>`). If any do, stop and ask, since the spec's Today and the plan's steps may no longer hold. Then run the plan's test commands once, before the first change. They must be green here. A green run in the checkout says nothing about this code. If they are red, stop and ask.
@@ -146,7 +146,7 @@ From then on the worktree is the repo path for everything: it is what subagents 
 
 In Coqo each worktree is a workspace of its own, with its own files, chats and git state. The work after the spec belongs in a chat there:
 
-- Coqo writes an approved skeleton's stubs into the working tree of the session that proposed it. Proposed from the checkout's chat, they would land in the developer's checkout.
+- Coqo writes an approved skeleton into the working tree of the session that proposed it. Proposed from the checkout's chat, it would land in the developer's checkout.
 - A walkthrough's diff and its check that every hunk is covered are computed in the session's own workspace.
 - The status line and the alerts then show on the worktree in the switcher, beside its branch.
 
@@ -170,7 +170,7 @@ In Coqo, create the worktree now ("Work in a worktree") and offer the move to it
 
 ## Phase 2: Strategic design
 
-Run the `strategic-design` skill with the approved spec. It maps the changes the feature needs and the test layers the repo has, judges whether a preparatory refactor would leave the code healthier, gets the plan approved, records the plan's decisions as ADRs through the `adr` skill, and carries out any approved refactor. It never changes behavior or what existing tests expect. In Coqo the feature's shape and flow are a skeleton the developer reviews, edits and approves in the code, and `plan.md` keeps the reasons and links it.
+Run the `strategic-design` skill with the approved spec. It maps the changes the feature needs and the test layers the repo has, judges whether a preparatory refactor would leave the code healthier, gets the plan approved, records the plan's decisions as ADRs through the `adr` skill, and carries out any approved refactor. It never changes behavior or what existing tests expect. In Coqo the feature's design is a skeleton, its declarations and pseudo-code as code, that the developer reviews as a diff, edits and approves, and `plan.md` keeps the reasons and links it.
 
 Don't go on until the plan is approved, any refactor is finished, and every test is green.
 
@@ -232,7 +232,7 @@ Give the subagent:
 - The paths to `spec.md` and `plan.md`, and which feature step is its own. It reads the whole of both, and builds only its step.
 - The scenarios for that step, as `plan.md` lists them under Scenarios, each with its layer.
 - The worktree paths and the branch. It works only in the worktree, on that branch, and never in the developer's checkout or on the default branch.
-- In Coqo with an approved skeleton: the skeleton elements its step fills in, as `plan.md` lists them. The approved stubs are already in the worktree.
+- In Coqo with an approved skeleton: the files and `TODO(skeleton):` blocks its step fills in, as `plan.md` lists them. The approved skeleton is already in the worktree.
 - The rest of this section, from "Work outside-in" to the end of the report list, passed on as it is.
 
 Don't tell it how you would build the step or what you expect it to run into. The plan says what to build.
@@ -258,9 +258,9 @@ Rules for the loop:
 - Follow the repo's coding standards and its `CLAUDE.md` or `AGENTS.md`. Read them before you write; in a home repo the home `CLAUDE.md` says where each repo's are. Where they say nothing, do it the way the code around you does, and look for an existing helper before you write a new one.
 - Add no dependency the plan doesn't name. If the step seems to need one, stop and ask.
 - Stay inside the spec and the plan. No speculative abstractions, no unrelated cleanup.
-- If the plan names skeleton elements for your step, the approved stubs in the worktree are the contract: fill in their bodies and their tests, and keep the files, names, signatures and the order of the flow steps the developer approved. Leave the stubs of other steps as they are. If the shape has to change, even by one parameter, stop and ask; a change to the shape is a new revision of the skeleton, and only the developer approves it.
+- If the plan names skeleton files for your step, the approved skeleton in the worktree is the contract: replace each `TODO(skeleton):` block of your step, and the not-implemented placeholder under it, with the code and its tests, doing what the block says in the place it sits. Keep the files, declarations, names and signatures the developer approved. Leave the blocks of other steps as they are. If a declaration has to change, even by one parameter, stop and ask; that is a new revision of the skeleton, and only the developer approves it.
 
-Commit where the plan says to, on the branch, never on the default branch. The first step's commit also holds the approved stubs it started from.
+Commit where the plan says to, on the branch, never on the default branch. The first step's commit also holds the approved skeleton it started from.
 
 If you hit anything the rules above say to ask about, stop there. Leave the working tree as it is, don't try a workaround, and report back with the question: what you found (with `file:line` or the actual output), the options, and what you recommend. You will get the answer and carry on from where you stopped.
 

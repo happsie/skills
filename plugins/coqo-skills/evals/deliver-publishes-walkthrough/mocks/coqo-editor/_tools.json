@@ -272,48 +272,215 @@
     },
     {
       "name": "propose_skeleton",
-      "description": "Use it before you write a change of several files or with choices in it: propose its skeleton for the user to review in Coqo, instead of a plan in chat. In plan mode, call this instead of writing a plan or calling ExitPlanMode. The review is the approval: it blocks until the user approves, sends it back or abandons it. It writes nothing.",
+      "description": "Use it before you write a change that touches more than one file, adds files or public symbols, changes a signature or adds logic with more than one decision point: propose its skeleton for the user to review in Coqo, instead of a plan in chat. Not for a fix inside one function, a rename or formatting (their tests are not a second file); speed is never a reason to skip it. In plan mode, call this instead of writing a plan or calling ExitPlanMode. The review is the approval. The call returns once the skeleton is up for review, without waiting for it: then end your turn. When the user approves it, sends it back or abandons it, the outcome, with their answers and comments, comes to you as their next message. A skeleton is code, one element per file: `add` with `content` (the whole new file), `modify` with `edits` (`old_text` found once, `new_text`), `remove`, or `move` (`moved_from`). Declarations are real (types, fields, signatures); each new body is a `// TODO(skeleton):` pseudo-code comment block and the language's not-implemented placeholder (`todo!()`, never a silent default); logic inside existing code is such a block at the exact spot. Write it to compile. Coqo writes it when the user approves it. Add `decisions` that are the user's, each on the elements it is about (`at`: a line of its code). Refer to criteria from set_acceptance_criteria by id in `criteria_refs`. Proposing writes nothing. The whole skeleton is checked: if anything is wrong, nothing is proposed and every problem is listed with its JSON path, so fix them all and call it again. Proposing again (after changes were requested, or while one is under review) makes the next revision. The schema is also the resource coqo://schemas/skeleton.json.",
       "inputSchema": {
-        "type": "object",
         "properties": {
-          "title": {
-            "type": "string"
-          },
-          "summary": {
-            "type": "string"
-          },
-          "elements": {
+          "criteria_refs": {
+            "description": "The acceptance criteria (ids, from `set_acceptance_criteria`) the\nskeleton is meant to meet.",
+            "items": {
+              "type": "string"
+            },
             "type": "array"
           },
           "decisions": {
+            "description": "The choices that are the user's, each about one or more elements:\nat most 20. The user answers every one before approving.",
+            "items": {
+              "$ref": "#/$defs/DecisionDraft"
+            },
+            "maxItems": 20,
             "type": "array"
           },
-          "criteria_refs": {
+          "elements": {
+            "description": "The files of the change, one element each: 1 to 60.",
+            "items": {
+              "$ref": "#/$defs/ElementDraft"
+            },
+            "maxItems": 60,
+            "minItems": 1,
             "type": "array"
           },
-          "wait": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "title",
-          "elements"
-        ]
-      }
-    },
-    {
-      "name": "await_skeleton",
-      "description": "Wait for the user's review of a skeleton proposed with propose_skeleton (by its id), and return the outcome. If the wait runs out, the skeleton stays under review.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "id": {
+          "summary": {
+            "description": "The change and its approach in two to five sentences (markdown).",
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": {
+            "description": "The change, in a few words (\"Partial refunds\").",
+            "maxLength": 200,
+            "minLength": 1,
             "type": "string"
           }
         },
+        "$defs": {
+          "CodeEditDraft": {
+            "additionalProperties": false,
+            "description": "One replacement in an existing file.",
+            "properties": {
+              "new_text": {
+                "description": "What replaces it.",
+                "type": "string"
+              },
+              "old_text": {
+                "description": "Text that occurs exactly once in the file: include enough of the\nlines around it to make it unique.",
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "old_text",
+              "new_text"
+            ],
+            "type": "object"
+          },
+          "DecisionDraft": {
+            "additionalProperties": false,
+            "description": "A choice that is the user's.",
+            "properties": {
+              "at": {
+                "description": "A line of the first element's code as proposed (whitespace around it\nignored), occurring once there: the question sits on it. Default: the\nelement's first change.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "element_refs": {
+                "description": "The elements (ids) it is about: at least one. The question is shown\non the first.",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "id": {
+                "description": "Unique among the decisions: `d1`, `currency`.",
+                "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                "type": "string"
+              },
+              "options": {
+                "description": "The choices, as short labels: none (a free-text answer) or 2 to 6.\nThe user can also answer in their own words.",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 6,
+                "type": "array"
+              },
+              "question": {
+                "description": "The question, in markdown.",
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "question",
+              "element_refs"
+            ],
+            "type": "object"
+          },
+          "ElementDraft": {
+            "additionalProperties": false,
+            "description": "One file of a skeleton: what happens to it, and its code.",
+            "properties": {
+              "change": {
+                "$ref": "#/$defs/ShapeChange",
+                "description": "`add` (a new file, with `content`), `modify` (an existing file, with\n`edits`), `remove`, or `move` (from `moved_from`, with `edits` if it\nchanges too)."
+              },
+              "content": {
+                "description": "For `add`: the whole new file.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "edits": {
+                "description": "For `modify` (and a `move` whose file changes): replacements applied\nin order to the file as it is now. Each `old_text` must occur exactly\nonce in the file as the edits before it left it.",
+                "items": {
+                  "$ref": "#/$defs/CodeEditDraft"
+                },
+                "type": "array"
+              },
+              "id": {
+                "description": "Unique within the skeleton (letters, digits, `.`, `_`, `-`; at most\n32): `refund-api`, `e1`.",
+                "pattern": "^[A-Za-z0-9._-]{1,32}$",
+                "type": "string"
+              },
+              "moved_from": {
+                "description": "The file it moves from (same root); only for `move`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "path": {
+                "description": "The file, relative to the root or absolute inside the workspace.",
+                "type": "string"
+              },
+              "role": {
+                "description": "One line: what this file is for in the change (for `remove`, why it\ngoes).",
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              "root": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/RootId"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Root id from `editor_context`. Default: the first root, or the root\nan absolute path is in."
+              }
+            },
+            "required": [
+              "id",
+              "role",
+              "path",
+              "change"
+            ],
+            "type": "object"
+          },
+          "RootId": {
+            "description": "Identifies a root within its workspace. Stable for the root's lifetime and\nnever reused within the workspace.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ShapeChange": {
+            "description": "What a shape element does to its file.",
+            "oneOf": [
+              {
+                "const": "add",
+                "description": "A new file (it must not exist yet), given as its `content`.",
+                "type": "string"
+              },
+              {
+                "const": "modify",
+                "description": "An existing file changes, given as `edits` to it.",
+                "type": "string"
+              },
+              {
+                "const": "remove",
+                "description": "An existing file is deleted.",
+                "type": "string"
+              },
+              {
+                "const": "move",
+                "description": "An existing file (`moved_from`) moves to `path`, which must not\nexist yet; with `edits` if it changes too.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "type": "object",
         "required": [
-          "id"
-        ]
+          "title",
+          "summary",
+          "elements"
+        ],
+        "additionalProperties": false,
+        "description": "A skeleton as an agent proposes it with `propose_skeleton`: the change's\nstructure as **code**, before its bodies are written (ADR 0054). Every\nelement is one file. Declarations are real (types, fields, signatures,\nimports); a new body is a pseudo-code comment block that starts with\n`TODO(skeleton):`, then the language's not-implemented placeholder\n(`todo!()`, `TODO()`, `throw new UnsupportedOperationException(\"todo\")`);\na change inside an existing body is such a block at the exact spot.\nIt is written to compile. Coqo writes it into the worktree when the user\napproves it, and nothing before. Coqo fills in the id, revision, author\nand time."
       }
     }
   ]

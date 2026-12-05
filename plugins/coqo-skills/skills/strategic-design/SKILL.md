@@ -109,7 +109,7 @@ How the approval is given depends on where you are:
 
 ### The skeleton in Coqo
 
-The skeleton is the design: where the pieces of the feature go and in what order things happen, shown in the code where it will live. The developer reads it there, edits it, answers its decisions and approves it, and the build fills it in. `plan.md` keeps what a skeleton can't show: why this shape, the refactor, the test commands, the decisions with the alternatives that lost, the risks. It names the skeleton by its id.
+The skeleton is the design as code: the feature's real declarations (types, fields, signatures) in the files where they will live, and in each body a `TODO(skeleton):` pseudo-code block with a not-implemented placeholder where the logic goes. The developer reads it as a diff, edits the code, answers its decisions and approves it; Coqo then writes it into the worktree, and the build replaces the blocks and placeholders with code. `plan.md` keeps what a skeleton can't show: why this shape, the refactor, the test commands, the decisions with the alternatives that lost, the risks. It names the skeleton by its id.
 
 Propose it the way Coqo's built-in `coqo-skeleton` skill says (`/coqo:skeleton`): read that skill and follow it, also on when a skeleton doesn't fit. This skill doesn't restate its rules. If it isn't there, follow `propose_skeleton`'s description and its schema resource. Two of its rules carry the most weight here:
 
@@ -118,15 +118,16 @@ Propose it the way Coqo's built-in `coqo-skeleton` skill says (`/coqo:skeleton`)
 
 What this plugin adds:
 
-- **Where.** Propose it from a chat in the work's worktree ("Move to the worktree's workspace" in `implement`), since Coqo writes the approved stubs into the proposing session's working tree. Check with `editor_context` that the workspace root is the worktree. If it is the developer's checkout, don't propose: say why, and follow the developer's choice between moving and the fallback (the plan approved in the chat). If the worktree doesn't exist yet, because this skill runs on its own, create it the way `implement` describes ("Work in a worktree") and offer the move, with the prompt that runs this skill there.
+- **Where.** Propose it from a chat in the work's worktree ("Move to the worktree's workspace" in `implement`), since Coqo writes the approved skeleton into the proposing session's working tree. Check with `editor_context` that the workspace root is the worktree. If it is the developer's checkout, don't propose: say why, and follow the developer's choice between moving and the fallback (the plan approved in the chat). If the worktree doesn't exist yet, because this skill runs on its own, create it the way `implement` describes ("Work in a worktree") and offer the move, with the prompt that runs this skill there.
 - **What it refers to.** `criteria_refs` are the spec's criterion ids, as registered with `set_acceptance_criteria`. The `summary` says, in a few sentences, what the feature does, the recommendation from the plan, and the path of `plan.md`. Names come from the spec's Language section and the plan's Names.
-- **Status.** "Designing the skeleton" while you explore and write it; while it waits for the review, the session is waiting for the developer and Coqo shows it.
+- **Status.** "Designing the skeleton" while you explore and write it. Proposing returns at once: end your turn saying the skeleton is up for review. The review's outcome comes as the developer's next message, and Coqo shows the session as waiting for them until then.
 
 When the review ends:
 
-- **Approved.** Coqo has written the approved stubs, with the developer's edits, into the worktree. Read them as written: the developer's edits are the contract. Write the skeleton's id, revision, state and the answers to its decisions under **Skeleton** in `plan.md`, and put each answer under Decisions where it is one. Bring the Names and the Feature steps in line with the approved stubs. If an edit changes more than a name (a step that no longer holds, a new element), that is a change to the plan: say what changed and ask. Then set the plan's status line to approved. The stubs stay uncommitted until the first feature step commits them.
+- **Approved.** Coqo has written the approved skeleton, with the developer's edits, into the worktree. Read it as written: the developer's edits are the contract. Write the skeleton's id, revision, state and the answers to its decisions under **Skeleton** in `plan.md`, and put each answer under Decisions where it is one. Bring the Names and the Feature steps in line with the approved code, and say in each feature step which files and `TODO(skeleton):` blocks it fills in. If an edit changes more than a name (a declaration that is gone, a new file, a block that now says something else), that is a change to the plan: say what changed and ask. Then set the plan's status line to approved. The written skeleton stays uncommitted until the first feature step commits it.
 - **Sent back.** The developer's comments and edits come back as the result. Each one goes into `findings.md` as a developer correction. Change `plan.md` where they touch it, and propose the next revision with the same id. Don't argue a comment away in the next revision; if you think one is wrong, ask about it in the chat first.
-- **Abandoned, or the wait ran out.** Abandoned: stop and ask what the developer wants. A wait that ran out leaves the skeleton under review: wait again with `await_skeleton`, and don't propose it again.
+- **Abandoned.** Stop and ask what the developer wants.
+- **Still under review**, when the work is picked up again: wait for the developer's outcome, and don't propose it again.
 
 A change to the shape later, during the refactor or the build, is a new revision proposed the same way, never code that drifts from what was approved.
 
@@ -199,4 +200,4 @@ Report:
 - In Coqo, the approved skeleton: its id and revision, and what the developer changed in the review.
 - Debt noticed outside the feature's path.
 
-An approved plan with its refactor done is a point where the files hold everything, except right after a skeleton's approval, while its stubs are uncommitted: then the first feature step comes first. When this skill runs on its own, say that this is a good time to clear the context, and give the prompt that continues the work with `implement`. That skill owns the rule ("Clear the context"), and says it itself when this skill runs as its second phase.
+An approved plan with its refactor done is a point where the files hold everything, except right after a skeleton's approval, while the written skeleton is uncommitted: then the first feature step comes first. When this skill runs on its own, say that this is a good time to clear the context, and give the prompt that continues the work with `implement`. That skill owns the rule ("Clear the context"), and says it itself when this skill runs as its second phase.

@@ -191,7 +191,7 @@ skill(xs[1], CY, CW, CH, "strategic-design", ["Refactor first, or not?", "Writes
       coqo=["propose_skeleton: you review,", "edit and approve it in the code"])
 skill(xs[2], CY, CW, CH, "build", ["One fresh subagent per plan step.", "Test-driven; bugs reproduce first."], "#818cf8",
       note="won't reproduce?  &#8594;  investigate", badge="3",
-      coqo=["fills in the approved stubs;", "a new shape is a new revision"])
+      coqo=["fills in the approved skeleton;", "a new shape is a new revision"])
 skill(xs[3], CY, CW, CH, "deliver", ["Two fresh subagents: spec check", "and code review. You approve."], VIOLET,
       note="what they find  &#8594;  findings.md", badge="4",
       coqo=["annotate findings, criteria", "publish_walkthrough"])

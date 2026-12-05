@@ -121,7 +121,7 @@
 <text x="670" y="606" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">One fresh subagent per plan step.</text>
 <text x="670" y="625" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Test-driven; bugs reproduce first.</text>
 <path d="M674,642 L678,646 L674,650 L670,646 z" fill="#e9c46a"/>
-<text x="683" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">fills in the approved stubs;</text>
+<text x="683" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">fills in the approved skeleton;</text>
 <path d="M674,659 L678,663 L674,667 L670,663 z" fill="#e9c46a"/>
 <text x="683" y="667" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">a new shape is a new revision</text>
 <text x="670" y="692" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">won't reproduce?  &#8594;  investigate</text>

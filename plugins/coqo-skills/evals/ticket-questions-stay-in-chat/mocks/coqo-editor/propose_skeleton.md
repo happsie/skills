@@ -1,1 +1,1 @@
-Skeleton "{{input.title}}" (revision 1) is under review in Coqo. The user has not finished the review; call await_skeleton to wait again.
+Proposed skeleton `skeleton-1` revision 1 "{{input.title}}". The user reviews it in Coqo; write nothing of the change until they approve it. End your turn now: say in a line or two that the skeleton is up for review, and write nothing of the change. The review's outcome comes to you as the user's next message.
