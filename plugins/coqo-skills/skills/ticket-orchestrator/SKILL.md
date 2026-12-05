@@ -116,3 +116,5 @@ Then read the set back from the tracker and compare it with the approved outline
 ## Report
 
 The outline table again, with real keys and URLs in place of temporary ids. List anything that couldn't be set and why.
+
+In Coqo, tickets that no other ticket blocks can be built side by side, one agent per ticket in its own worktree, from a chat in Coqo's Home with Coqo's built-in `coqo-orchestrate` skill. When the set has two or more such tickets, say so in one line. Don't start anything: that is the developer's call.

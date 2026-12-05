@@ -65,7 +65,7 @@ The schemas are MCP resources, for example `coqo://schemas/walkthrough.json`. Wi
 
 ## Coqo's built-in skills
 
-Coqo ships its own skills with the editor: `coqo-walkthrough` (`/coqo:walkthrough`) and, from Coqo 0.1.2, `coqo-skeleton` (`/coqo:skeleton`). They are versioned with Coqo's tools and live in the [coqo repo](https://github.com/happsie/coqo/tree/main/integrations/claude-code/coqo-plugin), not here. `deliver` and `strategic-design` follow them by name instead of repeating their rules. Don't reuse their names for a skill in this plugin: nothing starting with `coqo-walkthrough` or `coqo-skeleton`.
+Coqo ships its own skills with the editor: `coqo-walkthrough` (`/coqo:walkthrough`), from Coqo 0.1.2 `coqo-skeleton` (`/coqo:skeleton`), and `coqo-orchestrate`, with which a chat in Coqo's Home starts and follows agents in other projects' worktrees. They are versioned with Coqo's tools and live in the [coqo repo](https://github.com/happsie/coqo/tree/main/integrations/claude-code/coqo-plugin), not here. `deliver` and `strategic-design` follow them by name instead of repeating their rules. `home-repo` and `ticket-orchestrator` point to `coqo-orchestrate` for work that can run side by side. Don't reuse their names for a skill in this plugin: nothing starting with `coqo-walkthrough`, `coqo-skeleton` or `coqo-orchestrate`.
 
 ## Add a skill
 
