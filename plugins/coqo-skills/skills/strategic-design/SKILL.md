@@ -119,7 +119,7 @@ Propose it the way Coqo's built-in `coqo-skeleton` skill says (`/coqo:skeleton`)
 What this plugin adds:
 
 - **Where.** Propose it from a chat in the work's worktree ("Move to the worktree's workspace" in `implement`), since Coqo writes the approved skeleton into the proposing session's working tree. Check with `editor_context` that the workspace root is the worktree. If it is the developer's checkout, don't propose: say why, and follow the developer's choice between moving and the fallback (the plan approved in the chat). If the worktree doesn't exist yet, because this skill runs on its own, create it the way `implement` describes ("Work in a worktree") and offer the move, with the prompt that runs this skill there.
-- **What it refers to.** `criteria_refs` are the spec's criterion ids, as registered with `set_acceptance_criteria`. The `summary` says, in a few sentences, what the feature does, the recommendation from the plan, and the path of `plan.md`. Names come from the spec's Language section and the plan's Names.
+- **What it refers to.** The `summary` says, in a few sentences, what the feature does, the recommendation from the plan, and the path of `plan.md`. Names come from the spec's Language section and the plan's Names.
 - **Status.** "Designing the skeleton" while you explore and write it. Proposing returns at once: end your turn saying the skeleton is up for review. The review's outcome comes as the developer's next message, and Coqo shows the session as waiting for them until then.
 
 When the review ends:

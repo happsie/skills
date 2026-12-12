@@ -1,6 +1,6 @@
 ---
 name: refine
-description: Refine a feature request, task or ticket into a spec the developer has approved, before any code is written. Reads the ticket and the code it touches, cross-checks them, and asks the developer about everything it would otherwise decide itself, even when the answer looks obvious or the request looks well defined. Also agrees on the domain terms and rules the work depends on and records them in the project's glossary. In Coqo, questions about the code are asked with ask_question anchored to the lines they affect, and the approved acceptance criteria are registered with set_acceptance_criteria; elsewhere it asks in the chat. Use when the user asks to "refine this", "refine PROJ-123", "let's align on this ticket", "what's unclear about this feature", "grill me on this", or as the first phase of the implement skill. Input is free text or a ticket key from any tracker (Jira, GitHub, Linear, ...). Writes the spec to a file and updates the glossary; it never changes code. Not for finding the cause of a problem (investigate), and not for writing the ticket itself (ticket-creator).
+description: Refine a feature request, task or ticket into a spec the developer has approved, before any code is written. Reads the ticket and the code it touches, cross-checks them, and asks the developer about everything it would otherwise decide itself, even when the answer looks obvious or the request looks well defined. Also agrees on the domain terms and rules the work depends on and records them in the project's glossary. In Coqo, questions about the code are asked with ask_question anchored to the lines they affect; elsewhere it asks in the chat. Use when the user asks to "refine this", "refine PROJ-123", "let's align on this ticket", "what's unclear about this feature", "grill me on this", or as the first phase of the implement skill. Input is free text or a ticket key from any tracker (Jira, GitHub, Linear, ...). Writes the spec to a file and updates the glossary; it never changes code. Not for finding the cause of a problem (investigate), and not for writing the ticket itself (ticket-creator).
 ---
 
 # Refine
@@ -173,7 +173,7 @@ Write `spec.md` with the sections below, and post it in the chat as well:
 - **Type:** feature/change or bug.
 - **Today:** current behavior, with file references, and the commit and branch the code was read at.
 - **After:** target behavior.
-- **Acceptance criteria:** concrete, testable statements, each with an id (`AC1`, `AC2`, ...). Each one must be checkable by a test. The ids stay the same for the life of the work: the build, the checks and, in Coqo, the session panel and the walkthrough refer to them. A removed criterion's id is not reused.
+- **Acceptance criteria:** concrete, testable statements, each with an id (`AC1`, `AC2`, ...). Each one must be checkable by a test. The ids stay the same for the life of the work: the build, the checks and the walkthrough's summary refer to them. A removed criterion's id is not reused.
 - **Non-functional requirements:** one line each for security, performance, failure, observability, rollout and rollback, and dependencies, from the cross-check in step 3: what is required, or "no change" with the reason in a few words. Whatever a test can check is written as an acceptance criterion as well, so it is built test-first and checked like the rest.
 - **Out of scope:** what will not be touched.
 - **Language:** the terms this work depends on, each with its meaning, its rules and the words not to use for it, marked new, changed or existing. A new term also says whether the developer wanted it in the glossary or only in this spec. The rest of the spec uses these terms and no other words for the same things.
@@ -182,8 +182,6 @@ Write `spec.md` with the sections below, and post it in the chat as well:
 The spec has no assumptions section. Anything you would have put there is a question for step 4.
 
 Wait for an explicit approval. If the developer changes something, update the file and ask again. The spec is approved only when they say so; then set its status line and tell them the path. The spec is a document, so its approval is asked for in the chat, also in Coqo. Answers to the anchored questions are not an approval of the spec.
-
-In Coqo, once it is approved, register its acceptance criteria with `set_acceptance_criteria` (`replace: true`), with the spec's ids and texts, all pending. If the spec changes and is approved again, register them again.
 
 ## 6. Update the glossary
 
