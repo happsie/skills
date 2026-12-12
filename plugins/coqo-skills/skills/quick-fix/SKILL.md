@@ -1,6 +1,6 @@
 ---
 name: quick-fix
-description: Make a small, local change without the full implement workflow, held to the same standards. For when the cause and the fix are known and nothing needs deciding, such as a typo, a wrong value, a missing check or a bug in one place. Checks the change against the glossary and the ADRs, writes a short spec the developer approves once, builds it test-first in a worktree, then hands over to deliver for the independent checks and the pull request. In Coqo, a point that is really the developer's decision is one ask_question anchored to the lines, the criteria go in the session panel, and the fix is shown in the editor with editor_reveal; elsewhere the same happens in the chat. Use when the user says "quick fix", "small fix", "just fix this", "tiny change", "one-liner", "fix this typo", "bump this value". Input is free text or a ticket key from any tracker (Jira, GitHub, Linear, ...). Not for an unknown cause (investigate), and not for work that needs a decision, a new domain term, a refactor or a migration (implement). Stops and hands over to implement when the fix turns out bigger than it looked.
+description: Make a small, local change without the full implement workflow, held to the same standards. For when the cause and the fix are known and nothing needs deciding, such as a typo, a wrong value, a missing check or a bug in one place. Checks the change against the glossary and the ADRs, writes a short spec the developer approves once, builds it test-first in a worktree, then hands over to deliver for the independent checks and the pull request. In Coqo, a point that is really the developer's decision is one ask_question anchored to the lines, and the fix is shown in the editor with editor_reveal; elsewhere the same happens in the chat. Use when the user says "quick fix", "small fix", "just fix this", "tiny change", "one-liner", "fix this typo", "bump this value". Input is free text or a ticket key from any tracker (Jira, GitHub, Linear, ...). Not for an unknown cause (investigate), and not for work that needs a decision, a new domain term, a refactor or a migration (implement). Stops and hands over to implement when the fix turns out bigger than it looked.
 ---
 
 # Quick fix
@@ -100,8 +100,6 @@ Give the acceptance criteria ids (`AC1`, ...), as `refine` does.
 Like every spec, it has no assumptions section. If there is one point to confirm, ask it together with the spec. In Coqo, and only when that point is really the developer's decision (a value, a rule the code doesn't settle), ask it as one `ask_question` anchored to the lines it changes, with your recommendation first, and say in the chat that it is there. A point you only read back for confirmation goes with the spec in the chat. One question at most; a second one means this is not a quick fix.
 
 Wait for an explicit approval of the spec in the chat, then set the status line. That approval covers the worktree, the test and the change as the spec describes them, and nothing beyond it. The answer to the anchored question is not that approval.
-
-In Coqo, register the criteria with `set_acceptance_criteria` (`replace: true`) once the spec is approved.
 
 ## 4. Build it
 

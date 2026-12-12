@@ -98,8 +98,6 @@
 <text x="78" y="625" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Writes spec.md, agrees on the terms.</text>
 <path d="M82,642 L86,646 L82,650 L78,646 z" fill="#e9c46a"/>
 <text x="91" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">ask_question at the lines</text>
-<path d="M82,659 L86,663 L82,667 L78,663 z" fill="#e9c46a"/>
-<text x="91" y="667" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">set_acceptance_criteria</text>
 <text x="78" y="692" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">approved?  &#8594;  the worktree's own chat</text>
 <rect x="356" y="548" width="262" height="158" rx="14" fill="#141a33" stroke="#60a5fa" stroke-width="1.5" filter="url(#glow)"/>
 <rect x="356" y="562" width="4" height="130" rx="2" fill="#60a5fa"/>
@@ -133,7 +131,7 @@
 <text x="966" y="606" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Two fresh subagents: spec check</text>
 <text x="966" y="625" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">and code review. You approve.</text>
 <path d="M970,642 L974,646 L970,650 L966,646 z" fill="#e9c46a"/>
-<text x="979" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">annotate findings, criteria</text>
+<text x="979" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">annotate findings</text>
 <path d="M970,659 L974,663 L970,667 L966,663 z" fill="#e9c46a"/>
 <text x="979" y="667" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">publish_walkthrough</text>
 <text x="966" y="692" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">what they find  &#8594;  findings.md</text>

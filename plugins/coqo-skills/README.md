@@ -38,7 +38,7 @@ The spec, the plan and the findings are files, so a long piece of work doesn't d
 The steps and the approvals are the same; where they happen changes.
 
 - **Questions sit at the code.** `refine` asks its questions about the code with `ask_question`, anchored to the lines each one affects, so you answer with the code in view. Questions that aren't about lines (why, scope, a glossary term) stay in the chat.
-- **You can follow along.** Each stage sets the chat's status line ("Refining", "Designing the skeleton", "Building step 2 of 4", "Delivering"), and the spec's acceptance criteria are in the session panel by their ids, set to met or failed by the spec check.
+- **You can follow along.** Each stage sets the chat's status line ("Refining", "Designing the skeleton", "Building step 2 of 4", "Delivering"), and the spec check reports each acceptance criterion by its id.
 - **The work gets its own worktree, and its own chat.** Once the spec is approved, the worktree is made and shows in the project's worktree switcher. The rest of the work runs in a new chat there: Coqo writes an approved skeleton, and computes a walkthrough, in the chat's own workspace.
 - **The design is a skeleton.** `strategic-design` proposes the feature as code with `propose_skeleton` (Coqo 0.1.2 or later), following Coqo's `coqo-skeleton` skill: the real declarations, and a `TODO(skeleton):` pseudo-code block where each piece of logic goes. You review it as a diff, edit it and approve it; Coqo writes it, and the build fills in the bodies. `plan.md` keeps the reasons and names the skeleton.
 - **The change is a walkthrough.** `deliver` puts each reviewer finding on its lines with `annotate`, and publishes the reader's path through the change with `publish_walkthrough`, following Coqo's `coqo-walkthrough` skill. You still approve the code explicitly before anything is pushed.
@@ -56,7 +56,7 @@ In Coqo's sessions the tools are named `mcp__coqo-editor__<tool>`:
 | `editor_reveal` | Show the user some code: open the file and scroll to the lines | `quick-fix` (the fix), `investigate` (the cause) |
 | `ask_question` / `await_answer` | Ask the user a question anchored to specific lines, and wait for the answer | `refine`, `quick-fix` (one at most), `implement` (a build question about lines), `strategic-design`, `investigate`, `revise` |
 | `annotate` | A non-blocking note on lines | `deliver` (the reviewers' findings), `investigate` (the cause and the evidence) |
-| `set_status` / `set_acceptance_criteria` | What the agent is doing now, and what "done" means | every skill that builds or checks; the criteria from `refine` on, set by `deliver` |
+| `set_status` | What the agent is doing now | every skill that builds or checks |
 | `publish_walkthrough` | Publish a code walkthrough that Coqo replays step by step | `deliver` |
 | `reply_to_review` | Reply to a thread of a Coqo review | `revise` |
 | `propose_skeleton` | Propose a change's skeleton (its declarations and pseudo-code) for the user's review; the outcome comes as their next message (Coqo 0.1.2) | `strategic-design` |

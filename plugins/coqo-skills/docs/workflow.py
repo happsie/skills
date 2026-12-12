@@ -185,7 +185,7 @@ text(QD + 12, BAND_Y + 36, "quick-fix joins here", 12, MUTED)
 
 skill(xs[0], CY, CW, CH, "refine", ["Asks until you are aligned.", "Writes spec.md, agrees on the terms."], CYAN,
       badge="1", note="approved?  &#8594;  the worktree's own chat",
-      coqo=["ask_question at the lines", "set_acceptance_criteria"])
+      coqo=["ask_question at the lines"])
 skill(xs[1], CY, CW, CH, "strategic-design", ["Refactor first, or not?", "Writes plan.md, does the refactor."],
       "#60a5fa", note="decision made?  &#8594;  adr records it", badge="2",
       coqo=["propose_skeleton: you review,", "edit and approve it in the code"])
@@ -194,7 +194,7 @@ skill(xs[2], CY, CW, CH, "build", ["One fresh subagent per plan step.", "Test-dr
       coqo=["fills in the approved skeleton;", "a new shape is a new revision"])
 skill(xs[3], CY, CW, CH, "deliver", ["Two fresh subagents: spec check", "and code review. You approve."], VIOLET,
       note="what they find  &#8594;  findings.md", badge="4",
-      coqo=["annotate findings, criteria", "publish_walkthrough"])
+      coqo=["annotate findings", "publish_walkthrough"])
 for i in range(3):
     line([(xs[i] + CW + 4, CY + CH / 2), (xs[i + 1] - 4, CY + CH / 2)], CYAN)
 

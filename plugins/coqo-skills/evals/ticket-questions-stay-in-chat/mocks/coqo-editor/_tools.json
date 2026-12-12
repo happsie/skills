@@ -198,27 +198,6 @@
       }
     },
     {
-      "name": "set_acceptance_criteria",
-      "description": "Record what \"done\" means for your task as acceptance criteria, and whether each one holds. Call it at the start of a task (`replace: true` sets the whole list), then again as you verify each one: its `id` with `status` \"met\" or \"failed\" and `evidence`. Use \"unknown\" for one you cannot check here.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "criteria": {
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
-          },
-          "replace": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "criteria"
-        ]
-      }
-    },
-    {
       "name": "publish_walkthrough",
       "description": "Publish a code walkthrough of the change you just made, so the user can replay it in Coqo step by step. Call it when you have finished a change and before you tell the user it is done; not for a one-line fix. Order the steps the way a reader should follow the code, anchor each step to the lines it explains, and say what the code does, why, and its risks. Coqo checks that every changed hunk is covered.",
       "inputSchema": {
@@ -272,16 +251,9 @@
     },
     {
       "name": "propose_skeleton",
-      "description": "Use it before you write a change that touches more than one file, adds files or public symbols, changes a signature or adds logic with more than one decision point: propose its skeleton for the user to review in Coqo, instead of a plan in chat. Not for a fix inside one function, a rename or formatting (their tests are not a second file); speed is never a reason to skip it. In plan mode, call this instead of writing a plan or calling ExitPlanMode. The review is the approval. The call returns once the skeleton is up for review, without waiting for it: then end your turn. When the user approves it, sends it back or abandons it, the outcome, with their answers and comments, comes to you as their next message. A skeleton is code, one element per file: `add` with `content` (the whole new file), `modify` with `edits` (`old_text` found once, `new_text`), `remove`, or `move` (`moved_from`). Declarations are real (types, fields, signatures); each new body is a `// TODO(skeleton):` pseudo-code comment block and the language's not-implemented placeholder (`todo!()`, never a silent default); logic inside existing code is such a block at the exact spot. Write it to compile. Coqo writes it when the user approves it. Add `decisions` that are the user's, each on the elements it is about (`at`: a line of its code). Refer to criteria from set_acceptance_criteria by id in `criteria_refs`. Proposing writes nothing. The whole skeleton is checked: if anything is wrong, nothing is proposed and every problem is listed with its JSON path, so fix them all and call it again. Proposing again (after changes were requested, or while one is under review) makes the next revision. The schema is also the resource coqo://schemas/skeleton.json.",
+      "description": "Use it before you write a change that touches more than one file, adds files or public symbols, changes a signature or adds logic with more than one decision point: propose its skeleton for the user to review in Coqo, instead of a plan in chat. Not for a fix inside one function, a rename or formatting (their tests are not a second file); speed is never a reason to skip it. In plan mode, call this instead of writing a plan or calling ExitPlanMode. The review is the approval. The call returns once the skeleton is up for review, without waiting for it: then end your turn. When the user approves it, sends it back or abandons it, the outcome, with their answers and comments, comes to you as their next message. A skeleton is code, one element per file: `add` with `content` (the whole new file), `modify` with `edits` (`old_text` found once, `new_text`), `remove`, or `move` (`moved_from`). Declarations are real (types, fields, signatures); each new body is a `// TODO(skeleton):` pseudo-code comment block and the language's not-implemented placeholder (`todo!()`, never a silent default); logic inside existing code is such a block at the exact spot. Write it to compile. Coqo writes it when the user approves it. Add `decisions` that are the user's, each on the elements it is about (`at`: a line of its code). Proposing writes nothing. The whole skeleton is checked: if anything is wrong, nothing is proposed and every problem is listed with its JSON path, so fix them all and call it again. Proposing again (after changes were requested, or while one is under review) makes the next revision. The schema is also the resource coqo://schemas/skeleton.json.",
       "inputSchema": {
         "properties": {
-          "criteria_refs": {
-            "description": "The acceptance criteria (ids, from `set_acceptance_criteria`) the\nskeleton is meant to meet.",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
           "decisions": {
             "description": "The choices that are the user's, each about one or more elements:\nat most 20. The user answers every one before approving.",
             "items": {
