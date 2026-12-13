@@ -109,7 +109,7 @@
 <path d="M378,642 L382,646 L378,650 L374,646 z" fill="#e9c46a"/>
 <text x="387" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">propose_skeleton: you review,</text>
 <path d="M378,659 L382,663 L378,667 L374,663 z" fill="#e9c46a"/>
-<text x="387" y="667" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">edit and approve it in the code</text>
+<text x="387" y="667" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">edit and approve the map</text>
 <text x="374" y="692" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">decision made?  &#8594;  adr records it</text>
 <rect x="652" y="548" width="262" height="158" rx="14" fill="#141a33" stroke="#818cf8" stroke-width="1.5" filter="url(#glow)"/>
 <rect x="652" y="562" width="4" height="130" rx="2" fill="#818cf8"/>
@@ -119,7 +119,7 @@
 <text x="670" y="606" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">One fresh subagent per plan step.</text>
 <text x="670" y="625" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#f8fafc" text-anchor="start" letter-spacing="0">Test-driven; bugs reproduce first.</text>
 <path d="M674,642 L678,646 L674,650 L670,646 z" fill="#e9c46a"/>
-<text x="683" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">fills in the approved skeleton;</text>
+<text x="683" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">builds the approved map;</text>
 <path d="M674,659 L678,663 L674,667 L670,663 z" fill="#e9c46a"/>
 <text x="683" y="667" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" fill="#e9c46a" text-anchor="start" letter-spacing="0">a new shape is a new revision</text>
 <text x="670" y="692" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a5b0cf" text-anchor="start" letter-spacing="0">won't reproduce?  &#8594;  investigate</text>

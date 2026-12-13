@@ -39,8 +39,8 @@ The steps and the approvals are the same; where they happen changes.
 
 - **Questions sit at the code.** `refine` asks its questions about the code with `ask_question`, anchored to the lines each one affects, so you answer with the code in view. Questions that aren't about lines (why, scope, a glossary term) stay in the chat.
 - **You can follow along.** Each stage sets the chat's status line ("Refining", "Designing the skeleton", "Building step 2 of 4", "Delivering"), and the spec check reports each acceptance criterion by its id.
-- **The work gets its own worktree, and its own chat.** Once the spec is approved, the worktree is made and shows in the project's worktree switcher. The rest of the work runs in a new chat there: Coqo writes an approved skeleton, and computes a walkthrough, in the chat's own workspace.
-- **The design is a skeleton.** `strategic-design` proposes the feature as code with `propose_skeleton` (Coqo 0.1.2 or later), following Coqo's `coqo-skeleton` skill: the real declarations, and a `TODO(skeleton):` pseudo-code block where each piece of logic goes. You review it as a diff, edit it and approve it; Coqo writes it, and the build fills in the bodies. `plan.md` keeps the reasons and names the skeleton.
+- **The work gets its own worktree, and its own chat.** Once the spec is approved, the worktree is made and shows in the project's worktree switcher. The rest of the work runs in a new chat there: Coqo checks the skeleton, computes the walkthrough and compares the build with the approved skeleton in the chat's own workspace.
+- **The design is a skeleton.** `strategic-design` proposes the feature with `propose_skeleton`, following Coqo's `coqo-skeleton` skill: a map on Coqo's code graph of the symbols it changes and adds (with their signatures), the calls it adds or removes, and each one's logic as short steps in plain words, with no other code. You answer its decisions, comment on or edit its steps, boxes and links, and approve it. Approving writes nothing; the build writes the code to the approved map, and the walkthrough shows where it drifted from it. `plan.md` keeps the reasons and names the skeleton.
 - **The change is a walkthrough.** `deliver` puts each reviewer finding on its lines with `annotate`, and publishes the reader's path through the change with `publish_walkthrough`, following Coqo's `coqo-walkthrough` skill. You still approve the code explicitly before anything is pushed.
 - **Review threads get answers in place.** Comments you send from Coqo's diff view go through `revise`, and each thread gets one reply with `reply_to_review` once it is done.
 
@@ -59,7 +59,7 @@ In Coqo's sessions the tools are named `mcp__coqo-editor__<tool>`:
 | `set_status` | What the agent is doing now | every skill that builds or checks |
 | `publish_walkthrough` | Publish a code walkthrough that Coqo replays step by step | `deliver` |
 | `reply_to_review` | Reply to a thread of a Coqo review | `revise` |
-| `propose_skeleton` | Propose a change's skeleton (its declarations and pseudo-code) for the user's review; the outcome comes as their next message (Coqo 0.1.2) | `strategic-design` |
+| `propose_skeleton` | Propose a change's skeleton (a map of the symbols it changes and adds, with steps) for the user's review; the outcome comes as their next message | `strategic-design` |
 
 The schemas are MCP resources, for example `coqo://schemas/walkthrough.json`. Without these tools, every row above has a fallback in the chat.
 

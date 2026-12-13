@@ -188,10 +188,10 @@ skill(xs[0], CY, CW, CH, "refine", ["Asks until you are aligned.", "Writes spec.
       coqo=["ask_question at the lines"])
 skill(xs[1], CY, CW, CH, "strategic-design", ["Refactor first, or not?", "Writes plan.md, does the refactor."],
       "#60a5fa", note="decision made?  &#8594;  adr records it", badge="2",
-      coqo=["propose_skeleton: you review,", "edit and approve it in the code"])
+      coqo=["propose_skeleton: you review,", "edit and approve the map"])
 skill(xs[2], CY, CW, CH, "build", ["One fresh subagent per plan step.", "Test-driven; bugs reproduce first."], "#818cf8",
       note="won't reproduce?  &#8594;  investigate", badge="3",
-      coqo=["fills in the approved skeleton;", "a new shape is a new revision"])
+      coqo=["builds the approved map;", "a new shape is a new revision"])
 skill(xs[3], CY, CW, CH, "deliver", ["Two fresh subagents: spec check", "and code review. You approve."], VIOLET,
       note="what they find  &#8594;  findings.md", badge="4",
       coqo=["annotate findings", "publish_walkthrough"])
