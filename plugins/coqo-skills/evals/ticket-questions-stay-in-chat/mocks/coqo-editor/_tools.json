@@ -199,7 +199,7 @@
     },
     {
       "name": "publish_walkthrough",
-      "description": "Publish a code walkthrough of the change you just made, so the user can replay it in Coqo step by step. Call it when you have finished a change (code written, tests run) and before you tell the user it is done; not for a question or a one-line fix. Order the steps the way a reader should follow the code: entry point, then flow, data model, logic, edge cases, tests. Anchor each step to the lines it explains as they are now (re-read the file first; add `text` with a line of the code to catch stale line numbers), and say what the code does, why it is done this way, and its risks. List hunks that need no explanation (formatting, imports) in `trivial_hunks`. The whole walkthrough is checked: if anything is wrong, nothing is published and every problem is listed with its JSON path, so fix them all and call it again. Coqo also diffs the scope and checks that every changed hunk is in a step's anchors or in `trivial_hunks`; the result lists any hunk that is not (set `require_coverage` to refuse the walkthrough instead), so explain those and publish again: a walkthrough with the same title and scope as one this session published (or `replaces` naming its id) replaces it in place. After building an approved skeleton, name in each step's `skeleton_refs` the skeleton's boxes, parts or steps it explains, anchored inside the definitions they became: Coqo compares the code with the approved skeleton and the result leads with `DRIFT: n items` (what differs, what it can't confirm) and any approved step no step covers. Nothing is refused: fix the code, or explain each item you leave in one line in `drift_notes`, and publish again. The schema is also the resource coqo://schemas/walkthrough.json.",
+      "description": "Publish a code walkthrough of the change you just made, so the user can replay it in Coqo step by step. Call it when you have finished a change (code written, tests run) and before you tell the user it is done; not for a question or a one-line fix. Order the steps the way a reader should follow the code: entry point, then flow, data model, logic, edge cases, tests. Anchor each step to the lines it explains as they are now (re-read the file first; add `text` with a line of the code to catch stale line numbers), and say what the code does, why it is done this way, and its risks. List hunks that need no explanation (formatting, imports) in `trivial_hunks`. The whole walkthrough is checked: if anything is wrong, nothing is published and every problem is listed with its JSON path, so fix them all and call it again. Coqo also diffs the scope and checks that every changed hunk is in a step's anchors or in `trivial_hunks`; the result lists any hunk that is not (set `require_coverage` to refuse the walkthrough instead), so explain those and publish again: a walkthrough with the same title and scope as one this session published (or `replaces` naming its id) replaces it in place. After building an approved skeleton, name in each step's `skeleton_refs` the skeleton's boxes, parts or steps it explains (a box as `b1`, a part or step with its box as `b1/s2`), anchored inside the definitions they became: Coqo compares the code with the approved skeleton and the result leads with `DRIFT: n items` (what differs, what it can't confirm) and any approved step no step covers. Nothing is refused: fix the code, or explain each item you leave in one line in `drift_notes`, and publish again. The schema is also the resource coqo://schemas/walkthrough.json.",
       "inputSchema": {
         "properties": {
           "drift_notes": {
@@ -468,7 +468,7 @@
                 "type": "array"
               },
               "skeleton_refs": {
-                "description": "After building an approved skeleton: the ids of its boxes, parts or\nsteps this step explains (a box or part id covers all its steps, a\nstep id its branches too). Anchor the step inside the definition the\nbox became: every approved step must be covered so.",
+                "description": "After building an approved skeleton: the boxes, parts or steps this\nstep explains, a box by its id (`b1`, all its steps) and a part or\nstep with its box (`b1/p1`, `b1/s2`; a step covers its branches\ntoo): step ids repeat across boxes. Anchor the step inside the\ndefinition the box became: every approved step must be covered so.",
                 "items": {
                   "type": "string"
                 },
@@ -632,7 +632,7 @@
     },
     {
       "name": "propose_skeleton",
-      "description": "Use it before you write a change that touches more than one file, adds files or public symbols, changes a signature or adds logic with more than one decision point: propose its skeleton for the user to review in Coqo, instead of a plan in chat. Not for a fix inside one function, a rename or formatting (their tests are not a second file); speed is never a reason to skip it. In plan mode, call this instead of writing a plan or calling ExitPlanMode. The review is the approval. The call returns once the skeleton is up for review, without waiting for it: then end your turn. When the user approves it, sends it back or abandons it, the outcome, with their answers and feedback, comes to you as their next message. A skeleton is a map on Coqo's code graph, with no code but signatures. Call map_symbols first, on the code you will change: name symbols as it does. `boxes`: each existing symbol you change (`touches`: `path`, dotted `name`, `line` if the name is defined more than once; `change`: modify or remove; a `signature` only if it changes) or each new one (`new`: `path`, `container`, `name`, `kind`, and a `signature` for a function, method or field; `members` for a type; never the name of a symbol already in that container). Coqo computes who calls a touched symbol and what it calls: do not list those. `links`: only calls the change adds (`planned`) or removes (`removed`), from a box to a box or an existing `symbol`. A box's logic is `steps` (one line each, at most 7 at a level, branches nested at most 3 deep) or `parts` (at most 7, each with a title, a one-line summary and at most 7 steps); a step that makes a call names it (`call`: a link id, or `{ \"symbol\": … }` for a call its box already makes), and every planned link from a box with steps is named by one of them. `failures` sit at a step of their box. Add `decisions` that are the user's, each on a `box` (and a `step`), with no options or 2 to 6. Ids (`b1`, `s4`, `l2`, `d1`: lowercase letters, digits and `-`) are unique across the skeleton; keep an id when its thing stays the same in the next revision. After feedback was sent back, answer every item in `responses` (done, done_differently or declined, with a line). Proposing writes nothing, and neither does approving: once approved, write the code keeping each box's name, place and signature, and if it needs another box, signature or call, propose a new revision first. When it is built, publish_walkthrough names the skeleton's ids in `skeleton_refs`, and its result lists the drift from the skeleton: fix or explain each item. The whole skeleton is checked: if anything is wrong, nothing is proposed and every problem is listed with its JSON path, so fix them all and call it again. Proposing again (after changes were requested, or while one is under review) makes the next revision. The schema is also the resource coqo://schemas/skeleton.json.",
+      "description": "Use it before you write a change that touches more than one file, adds files or public symbols, changes a signature or adds logic with more than one decision point: propose its skeleton for the user to review in Coqo, instead of a plan in chat. Not for a fix inside one function, a rename or formatting (their tests are not a second file); speed is never a reason to skip it. In plan mode, call this instead of writing a plan or calling ExitPlanMode. The review is the approval. The call returns once the skeleton is up for review, without waiting for it: then end your turn. When the user approves it, sends it back or abandons it, the outcome, with their answers and feedback, comes to you as their next message. A skeleton is a map on Coqo's code graph, with no code but signatures. Call map_symbols first, on the code you will change: name symbols as it does. `boxes`: each existing symbol you change (`touches`: `path`, dotted `name`, `line` if the name is defined more than once; `change`: modify or remove; a `signature` only if it changes) or each new one (`new`: `path`, `container`, `name`, `kind`, and a `signature` for a function, method or field; `members` for a type; never the name of a symbol already in that container). Coqo computes who calls a touched symbol and what it calls: do not list those. `links`: only calls the change adds (`planned`) or removes (`removed`), from a box to a box or an existing `symbol`. A box's logic is `steps` (one line each, at most 7 at a level, branches nested at most 3 deep) or `parts` (at most 7, each with a title, a one-line summary and at most 7 steps); a step that makes a call names it (`call`: a link id, or `{ \"symbol\": … }` for a call its box already makes), and every planned link from a box with steps is named by one of them. `failures` sit at a step of their box. Add `decisions` that are the user's, each on a `box` (and a `step`), with no options or 2 to 6. Ids (`b1`, `s4`, `l2`, `d1`: lowercase letters, digits and `-`): box, link and decision ids are unique across the skeleton; part, step and failure ids are unique within their box, so every box may number its steps `s1`, `s2`, …; keep an id when its thing stays the same in the next revision. After feedback was sent back, answer every item in `responses` (done, done_differently or declined, with a line). Proposing writes nothing, and neither does approving: once approved, write the code keeping each box's name, place and signature, and if it needs another box, signature or call, propose a new revision first. When it is built, publish_walkthrough names the skeleton's boxes in `skeleton_refs` (`b1`, and a part or step with its box: `b1/s2`), and its result lists the drift from the skeleton: fix or explain each item. The whole skeleton is checked: if anything is wrong, nothing is proposed and every problem is listed with its JSON path, so fix them all and call it again. Proposing again (after changes were requested, or while one is under review) makes the next revision. The schema is also the resource coqo://schemas/skeleton.json.",
       "inputSchema": {
         "properties": {
           "boxes": {
@@ -715,7 +715,7 @@
                 "type": "array"
               },
               "id": {
-                "description": "Unique across the skeleton: `b1`, `refund-partial`.",
+                "description": "Unique across the skeleton (with link and decision ids): `b1`,\n`refund-partial`.",
                 "pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
                 "type": "string"
               },
@@ -903,7 +903,7 @@
             "description": "Something that can go wrong.",
             "properties": {
               "id": {
-                "description": "Unique across the skeleton.",
+                "description": "Unique within its box (with its parts and steps).",
                 "pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
                 "type": "string"
               },
@@ -1026,6 +1026,13 @@
                   }
                 ],
                 "description": "Root id from `editor_context`. Default: the first root."
+              },
+              "signature": {
+                "description": "Accepted here too as the box's `signature` (its place is on the\nbox); if both are given they must be the same.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -1075,7 +1082,7 @@
             "description": "A named group of at most seven steps.",
             "properties": {
               "id": {
-                "description": "Unique across the skeleton.",
+                "description": "Unique within its box (with its steps and failures).",
                 "pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
                 "type": "string"
               },
@@ -1173,7 +1180,7 @@
                 "description": "This step is that call: a link id of the draft (`\"l4\"`), or\n`{ \"symbol\": … }` for a call its touched box already makes today."
               },
               "id": {
-                "description": "Unique across the skeleton. A step reworded keeps its id.",
+                "description": "Unique within its box (`s1`, `s2`, … in every box). A step\nreworded keeps its id.",
                 "pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
                 "type": "string"
               },
@@ -1261,7 +1268,7 @@
           "boxes"
         ],
         "additionalProperties": false,
-        "description": "A skeleton as a **map with steps** (ADR 0064): the existing symbols the\nchange touches, the new ones it adds, how they call each other, and the\nlogic of each as numbered steps in plain words. No code except\nsignatures (and a new type's members). Coqo computes who calls the\ntouched symbols and what they call from its code graph; give only what\nthe graph cannot know. Ids (`[a-z0-9][a-z0-9-]{0,31}`) are unique across\nthe whole skeleton, whatever they name, and the same thing keeps its id\nin the next revision. Call the graph tool (`map_symbols`) first, for\nthe symbols you touch. Nothing is written when the user approves it;\nthen build it keeping each box's name, place and signature, and if the\ncode needs another box, signature or call, propose a new revision\nfirst."
+        "description": "A skeleton as a **map with steps** (ADR 0064): the existing symbols the\nchange touches, the new ones it adds, how they call each other, and the\nlogic of each as numbered steps in plain words. No code except\nsignatures (and a new type's members). Coqo computes who calls the\ntouched symbols and what they call from its code graph; give only what\nthe graph cannot know. Ids are `[a-z0-9][a-z0-9-]{0,31}`: box, link\nand decision ids are unique across the skeleton; part, step and failure\nids are unique within their box (every box may have its `s1`). The same\nthing keeps its id in the next revision. Call the graph tool (`map_symbols`) first, for\nthe symbols you touch. Nothing is written when the user approves it;\nthen build it keeping each box's name, place and signature, and if the\ncode needs another box, signature or call, propose a new revision\nfirst."
       }
     }
   ]
