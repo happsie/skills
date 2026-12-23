@@ -1,7 +1,7 @@
 {
   "name": "copium",
   "description": "You write the core by hand. Claude finds the entry point, tests against the requirement, replicates your pattern and opens the pull request.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "happsie"
   }
