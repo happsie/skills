@@ -1,6 +1,6 @@
 # skills
 
-A Claude Code plugin marketplace. The `happsie` plugin holds general purpose skills that take work from idea to pull request. The `coqo-skills` plugin is a port of it that works through Coqo's editor tools where they are there; it has its own rules, README and workflow chart in `plugins/coqo-skills/` (read `plugins/coqo-skills/CLAUDE.md` before changing it). The rules below are for `happsie` unless they say otherwise.
+A Claude Code plugin marketplace. The `happsie` plugin holds general purpose skills that take work from idea to pull request. The `coqo-skills` plugin is a port of it that works through Coqo's editor tools where they are there; it has its own rules, README and workflow chart in `plugins/coqo-skills/` (read `plugins/coqo-skills/CLAUDE.md` before changing it). The `copium` plugin is a small set of skills for developers who write the core themselves; they only start when called, and are not part of the `happsie` workflow or its chart. The rules below are for `happsie` unless they say otherwise.
 
 ## Layout
 
@@ -8,6 +8,7 @@ A Claude Code plugin marketplace. The `happsie` plugin holds general purpose ski
 - `plugins/happsie/.claude-plugin/plugin.json`: plugin name and version.
 - `plugins/happsie/skills/<name>/SKILL.md`: one skill per folder, with extra files in `assets/` when needed.
 - `plugins/coqo-skills/`: the `coqo-skills` plugin, with its own `CLAUDE.md`, `README.md`, `LICENSE` and `docs/workflow.py`.
+- `plugins/copium/`: the `copium` plugin, with its own `README.md`.
 - `plugins/happsie/evals/<case>/`: one eval case per folder, with `prompt.md` and `graders/*.md`. Results land in `evals/results/`, which is ignored.
 - `docs/workflow.py`: generates the workflow flowchart. `docs/workflow.svg` is its output and is shown in the README.
 

@@ -17,6 +17,12 @@ The marketplace has a second plugin, [`coqo-skills`](plugins/coqo-skills/README.
 /plugin install coqo-skills@happsie-skills
 ```
 
+[`copium`](plugins/copium/README.md) is a separate, smaller plugin for when you want to write the core yourself: four skills that find the entry point, test against the requirement, replicate your pattern and open the pull request. They only start when you call them, so it can be installed next to either of the others.
+
+```
+/plugin install copium@happsie-skills
+```
+
 ## Workflow
 
 How the `happsie` skills fit together (`coqo-skills` has [its own chart](plugins/coqo-skills/README.md#workflow)). `implement` runs `refine`, `strategic-design`, the build and `deliver` in order, and each of them also works on its own. `quick-fix` is the short path for a small, local change: a short spec, one approval, a test first, then the same checks in `deliver`. `deliver` has two fresh subagents look at the diff, one against the spec and one as a code reviewer, and describes the change (how it changed, what happens when it is deployed, whether it can be reverted) before you approve the code. After the pull request is open, `revise` handles review comments and failing checks under the same rules, and once it is merged `retro` turns what was found along the way into lessons for the coding standards, the glossary and the ADRs, and `cleanup` removes the worktrees and branches the work left behind. The code is written in a git worktree per piece of work, so your own checkout stays free while it builds.
